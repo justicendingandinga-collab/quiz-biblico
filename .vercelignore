@@ -1,0 +1,4 @@
+# File di lavoro che non servono al sito online
+.claude
+tests
+*.md

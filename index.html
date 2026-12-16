@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz biblico</title>
+<meta name="claude:search" content="Un quiz sulla Bibbia con una sezione per ognuno dei 66 libri, dall'Antico al Nuovo Testamento. Chi gioca inserisce il proprio nome e viene incoraggiato per nome. Ogni libro ha una scheda introduttiva con autore, epoca, tema e versetto chiave, dieci domande di comprensione a scelta multipla con il riferimento biblico e una domanda aperta di riflessione personale, salvata in un diario. Tiene il punteggio migliore di ogni libro, offre un quiz misto, un ripasso delle domande sbagliate, un versetto del giorno, un gioco per memorizzare il versetto chiave e una serie di traguardi da sbloccare.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="welcome" class="welcome band" hidden>
+ <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 20v160M50 70h100" stroke="#fff" stroke-width="22" stroke-linecap="round"/></svg>
+ <div class="box">
+  <h1>Quiz biblico</h1>
+  <p>Un viaggio attraverso i 66 libri della Bibbia: per ogni libro una breve presentazione, dieci domande per capirlo davvero e una domanda per riflettere.</p>
+  <form id="nameForm">
+   <label for="nome">Come ti chiami?</label>
+   <input id="nome" maxlength="30" autocomplete="given-name" placeholder="Il tuo nome" required>
+   <button class="btn gold" type="submit">Iniziamo</button>
+  </form>
+  <div class="motto">«Lampada per i miei passi è la tua parola, luce sul mio cammino.» (Sal 119,105)</div>
+ </div>
+</div>
+
+<div id="home" hidden>
+<header class="band">
+ <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 20v160M50 70h100" stroke="#fff" stroke-width="22" stroke-linecap="round"/></svg>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="hello"><span id="hello"></span><button class="link" data-azione="cambiaNome">Cambia nome</button></div>
+    <h1>Quiz biblico</h1>
+    <p>Scegli un libro dallo scaffale: leggi la sua presentazione, rispondi a dieci domande e chiudi con una riflessione personale.</p>
+   </div>
+   <div class="stats">
+    <div class="stat"><b id="sLib">0</b><span>libri giocati su 66</span></div>
+    <div class="stat"><b id="sOk">0</b><span>risposte giuste (migliori)</span></div>
+    <div class="stat"><b id="sRif">0</b><span>riflessioni scritte</span></div>
+   </div>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+  <div class="tools">
+   <button class="btn gold" data-azione="apri" data-id="misto">Quiz misto · 10 domande</button>
+   <button class="btn gold" id="toErrori" data-azione="apri" data-id="errori" hidden></button>
+   <button class="btn ghost" data-azione="apri" data-id="diario">Le mie riflessioni</button>
+   <input id="cerca" type="search" placeholder="Cerca un libro…" aria-label="Cerca un libro" autocomplete="off">
+  </div>
+  <button class="votd" id="votd" data-azione="apri"></button>
+ </div>
+</header>
+<main class="band"><div class="wrap"><section class="goals" id="goals"></section><div id="shelves"></div></div></main>
+<footer class="band"><div class="wrap">
+ <p>Comprende i 66 libri presenti in tutte le Bibbie cristiane. I riferimenti seguono la numerazione della Bibbia CEI: in altre traduzioni qualche versetto può avere un numero diverso.</p>
+ <p>Il tuo nome, i punteggi e le riflessioni restano solo su questo dispositivo e non vengono condivisi. Il bordo dorato indica un libro con tutte le risposte giuste.</p>
+</div></footer>
+</div>
+
+<div id="quiz" hidden>
+ <section class="band qhead" id="qhead"><div class="wrap">
+  <button class="back" data-azione="home">← Torna allo scaffale</button>
+  <h1 id="qTitle"></h1>
+  <p id="qSub"></p>
+  <div class="steps" id="steps"></div>
+ </div></section>
+ <main class="band"><div class="wrap" id="qBody"></div></main>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script src="data/sezioni.js"></script>
+<script src="data/antico-testamento.js"></script>
+<script src="data/nuovo-testamento.js"></script>
+<script src="js/core.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

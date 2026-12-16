@@ -14,16 +14,29 @@ Nato per Jarod e Monica, pensato per aprirsi poi a tante altre persone.
 
 ### Tecnica
 - **Sito statico** in HTML, CSS e JavaScript puro, senza framework e senza build: si apre e si pubblica così com'è.
-- **I file:**
-  - `index.html` contiene grafica e logica;
-  - `data.js` contiene i 66 libri e le prime 5 domande di ognuno;
-  - `extra-at.js` e `extra-nt.js` contengono, per ogni libro, la scheda, 5 domande di comprensione, la domanda aperta e gli spunti.
-- **Formato di una domanda:** `[domanda, risposta giusta, sbagliata, sbagliata, sbagliata, riferimento]`. La risposta giusta è sempre la seconda voce; le opzioni vengono mescolate quando si gioca.
-- **Formato di una scheda** (in `QB_EXTRA`): `a` autore, `e` epoca, `t` tema, `s` sintesi, `k` versetto chiave, `q` domande, `o` domanda aperta, `p` spunti.
-- **Salvataggio solo sul dispositivo** (localStorage), con queste chiavi:
+- **Struttura** (ogni file ha un solo compito):
+  - `index.html` contiene solo la struttura della pagina;
+  - `css/style.css` contiene tutto lo stile;
+  - `data/sezioni.js` contiene le 9 sezioni (nome, colore, testamento) e i 2 Testamenti;
+  - `data/antico-testamento.js` e `data/nuovo-testamento.js` contengono i libri, completi di scheda, domande e riflessione;
+  - `js/core.js` contiene la logica del quiz (quiz, risposte, punteggi, traguardi, versetti): solo funzioni sui dati, senza pagina e senza salvataggio;
+  - `js/storage.js` gestisce il salvataggio sul dispositivo e converte i dati delle versioni precedenti;
+  - `js/app.js` contiene l'interfaccia: disegna le schermate e risponde ai clic, usando i due file sopra;
+  - `tests/` contiene i test (vedi la sezione 4);
+  - `vercel.json` configura Vercel (sito statico senza build) e aggiunge le intestazioni di sicurezza; `.vercelignore` esclude test e documenti dal sito online.
+- **Content-Security-Policy:** sono permessi solo script del sito stesso, stili del sito e di Google Fonts, e font da fonts.gstatic.com. Se si aggiunge una risorsa esterna o uno `<script>` inline, bisogna aggiornare `vercel.json`, altrimenti online viene bloccata.
+- **Ordine di caricamento:** sezioni → libri → core → storage → app.
+- **Formato di un libro:**
+  - `id`, `nome`, `sezione`, `capitoli`;
+  - `autore`, `epoca`, `tema`, `sintesi`, `versetto`; il versetto finisce con il riferimento tra parentesi, es. `(Gio 4,2)`;
+  - `domande`: 10 oggetti `{testo, giusta, sbagliate: [3], rif}`; le opzioni vengono mescolate quando si gioca;
+  - `riflessione`: `{domanda, spunti: [...]}`.
+- **Il blocco dentro `concat(...)` dei file dei libri deve restare JSON valido** (doppi apici, niente virgole finali).
+- **Clic gestiti con `data-azione`:** ogni pulsante dichiara la sua azione e `app.js` ha una tabella `AZIONI`. Niente gestori sparsi.
+- **Salvataggio solo sul dispositivo** (localStorage). Le chiavi restano quelle delle prime versioni, così nessuno perde i dati:
   - `qb-name` per il nome;
-  - `qb-best` per i punteggi, nel formato `{libro: [giuste, totale]}`;
-  - `qb-riflessioni`;
+  - `qb-best` per i punteggi, nel formato `{libro: [giuste, totale]}`; i vecchi `qb-progress` vengono convertiti;
+  - `qb-riflessioni`, nel formato `{libro: {testo, data}}`; il vecchio formato `{t, d}` viene convertito;
   - `qb-errori`, nel formato `"libro:indice"`;
   - `qb-versetti`;
   - `qb-flag`;
@@ -56,16 +69,20 @@ Nato per Jarod e Monica, pensato per aprirsi poi a tante altre persone.
 | 16/12/2026 | Pagina con il nome, scheda di ogni libro, 10 domande per libro, domanda aperta, diario «Le mie riflessioni» |
 | 16/12/2026 | Versetto del giorno, 15 traguardi, ripasso degli errori, gioco «memorizza il versetto» |
 | 16/12/2026 | Il traguardo «Si impara dagli errori» si può toccare e apre il ripasso |
-| 17/12/2026 | Lavoro spostato in Desktop\quiz-biblico; creati questo piano, `launch.json` e `verifica_dati.py` |
+| 17/12/2026 | Lavoro spostato in Desktop\quiz-biblico; creati questo piano e `launch.json` |
+| 17/12/2026 | Riordino «clean code»: un solo formato per i libri (scheda e 10 domande insieme), codice diviso in `css/`, `data/` e `js/`, doppioni e vecchi file tolti, clic gestiti con `data-azione`; 49 test automatici in `tests/` (logica, salvataggio, contenuti). I test hanno trovato e fatto correggere un difetto: un traguardo di sezione risultava raggiunto se la sezione non aveva libri. Proposte di miglioramento in `PROPOSTE.md` |
+| 17/12/2026 | `vercel.json`: sito statico senza build, indirizzi puliti, intestazioni di sicurezza (CSP, nosniff, anti-iframe), provate in locale |
 
 ---
 
 ## 3. Modifiche da portare
 
 ### Subito
-- [ ] **Riordinare la cartella.** Ora i file del sito stanno due volte: `data.js` ed `extra-*.js` nella radice (identici), e la versione completa con `index.html` in `quiz-biblico\`. Bisogna tenere una sola copia, nella radice, perché Vercel cerca lì `index.html`. Poi va aggiornato `launch.json`, togliendo `--directory quiz-biblico`.
+- [x] **Riordinare la cartella:** tutto il sito è nella radice, senza doppioni (17/12/2026).
 - [x] **Togliere dalla cartella i file estranei al sito:** i due file Excel sono stati spostati nel Cestino (17/12/2026).
 - [ ] **Caricare la versione attuale su GitHub**, così Vercel aggiorna il sito.
+
+Altre proposte, soprattutto tecniche, sono in `PROPOSTE.md`.
 
 ### Idee medie
 - [ ] **Percorso guidato** per chi comincia, con un «prossimo passo» consigliato (es. Genesi → Esodo → Marco → Atti → Romani).
@@ -85,13 +102,24 @@ Nato per Jarod e Monica, pensato per aprirsi poi a tante altre persone.
 
 ## 4. Come lavorare sul progetto
 - **Provare in locale:** avviare il server «quiz» di `.claude/launch.json`, che usa `python -m http.server`, e aprire http://localhost:8765.
-- **Controllare i dati:**
+- **Eseguire i test**, dalla cartella del progetto:
   ```powershell
-  & "C:\Users\Utente\AppData\Local\Python\pythoncore-3.14-64\python.exe" -I .claude\verifica_dati.py quiz-biblico
+  powershell -ExecutionPolicy Bypass -File tests\esegui-test.ps1
   ```
-  Deve rispondere «tutto ok» con 660 domande. Dopo il riordino, usare `.` al posto di `quiz-biblico`.
+  Lo script apre `tests/index.html` in Edge senza finestra e stampa il rapporto. Deve finire con «falliti: 0». In alternativa si può aprire `tests/index.html` direttamente nel browser.
+- **Cosa controllano i test:**
+  - `core.test.js` controlla la logica, con piccoli libri di prova;
+  - `storage.test.js` controlla il salvataggio e la conversione dei vecchi dati, con un archivio finto;
+  - `dati.test.js` controlla i contenuti veri: 66 libri, schede complete, 10 domande ben fatte, riflessioni.
+- **Regole di pulizia del codice:**
+  - ogni funzione nuova di `core.js` ha il suo test;
+  - niente codice commentato né funzioni non usate;
+  - nomi in italiano e chiari;
+  - testi per l'utente in `app.js` (tabella `MESSAGGI`), logica in `core.js`;
+  - ogni valore scritto dall'utente passa da `esc()` prima di finire nella pagina.
 - **Dopo ogni modifica:**
-  1. controllare i dati;
-  2. aggiornare il sito su Claude;
-  3. caricare su GitHub.
+  1. eseguire i test;
+  2. provare il sito in locale;
+  3. aggiornare il sito su Claude;
+  4. caricare su GitHub.
 - **Tenere aggiornato questo file:** aggiungere una riga a «Già fatto» e spuntare le voci completate.
