@@ -1,0 +1,571 @@
+// Nuovo Testamento: 27 libri. Il formato di un libro è descritto in .claude/PIANO.md.
+// Il blocco tra concat( e ); è JSON valido: i test lo leggono così com'è.
+window.QB_LIBRI = (window.QB_LIBRI || []).concat([
+  {
+  "id": "matteo", "nome": "Matteo", "sezione": "van", "capitoli": 28,
+  "autore": "Matteo, l'apostolo che era stato pubblicano, secondo la tradizione",
+  "epoca": "Scritto probabilmente tra il 70 e l'80 d.C., per cristiani di origine ebraica",
+  "tema": "Gesù è il Messia promesso e il Maestro del Regno",
+  "sintesi": "Matteo mostra che Gesù è il Messia atteso, figlio di Davide e di Abramo, in cui si compiono le Scritture. Raccoglie i suoi insegnamenti in cinque grandi discorsi, a partire dal Discorso della montagna. Racconta la sua passione, la morte e la risurrezione, e termina con il mandato di fare discepoli tutti i popoli.",
+  "versetto": "Io sono con voi tutti i giorni, fino alla fine del mondo. (Mt 28,20)",
+  "domande": [
+    {"testo": "Chi portò a Gesù bambino oro, incenso e mirra?", "giusta": "I Magi", "sbagliate": ["I pastori", "Gli angeli", "I farisei"], "rif": "Mt 2,11"},
+    {"testo": "Dove Gesù pronunciò le Beatitudini?", "giusta": "Su un monte", "sbagliate": ["Nel tempio", "Su una barca", "Nel deserto"], "rif": "Mt 5,1"},
+    {"testo": "Quale preghiera Gesù insegna nel capitolo 6?", "giusta": "Il Padre nostro", "sbagliate": ["Il Magnificat", "Lo Shemà", "Il Salmo 23"], "rif": "Mt 6,9-13"},
+    {"testo": "Che mestiere faceva Matteo prima di seguire Gesù?", "giusta": "Esattore delle tasse", "sbagliate": ["Pescatore", "Falegname", "Medico"], "rif": "Mt 9,9"},
+    {"testo": "Completa: «Io sono con voi tutti i giorni, fino alla fine del...»", "giusta": "mondo", "sbagliate": ["tempio", "viaggio", "giorno"], "rif": "Mt 28,20"},
+    {"testo": "Perché Matteo cita spesso «perché si compisse ciò che era stato detto dal profeta»?", "giusta": "Per mostrare che in Gesù si compiono le promesse dell'Antico Testamento", "sbagliate": ["Per correggere i profeti", "Per riempire il testo", "Perché non conosceva altri libri"], "rif": "Mt 1,22; 2,15; 4,14"},
+    {"testo": "Che cosa insegna Gesù nelle Beatitudini?", "giusta": "Che il Regno appartiene ai poveri in spirito, ai miti, ai misericordiosi e a chi ha fame di giustizia", "sbagliate": ["Che i ricchi sono i più benedetti", "Che bisogna evitare ogni sofferenza", "Che solo i sacerdoti entrano nel Regno"], "rif": "Mt 5,3-10"},
+    {"testo": "Secondo il capitolo 25, che cosa conta nel giudizio finale?", "giusta": "Ciò che abbiamo fatto ai più piccoli, che è fatto a Gesù stesso", "sbagliate": ["Quante preghiere abbiamo detto", "Quanto abbiamo studiato", "Da quale famiglia veniamo"], "rif": "Mt 25,35-40"},
+    {"testo": "Che cosa rivela la parabola della casa sulla roccia?", "giusta": "Ascoltare la Parola non basta: bisogna metterla in pratica", "sbagliate": ["Bisogna costruire case solide", "La sabbia è maledetta", "Le tempeste non arrivano ai credenti"], "rif": "Mt 7,24-27"},
+    {"testo": "Con quale promessa si chiude il Vangelo di Matteo?", "giusta": "«Io sono con voi tutti i giorni, fino alla fine del mondo»", "sbagliate": ["«Tornerò domani»", "«Andate in pace»", "«Non mi vedrete più»"], "rif": "Mt 28,20"}
+  ],
+  "riflessione": {"domanda": "Gesù dice: «Tutto quello che avete fatto a uno solo di questi miei fratelli più piccoli, l'avete fatto a me». Chi è il «più piccolo» che hai incontrato ultimamente? Come avresti trattato quella persona se avessi visto in lei Gesù?", "spunti": ["Il giudizio finale non riguarda le parole, ma l'amore concreto.", "Né i giusti né gli altri sapevano di incontrare Gesù.", "Ogni gesto piccolo ha un valore enorme agli occhi di Dio."]}
+  },
+  {
+  "id": "marco", "nome": "Marco", "sezione": "van", "capitoli": 16,
+  "autore": "Giovanni Marco, discepolo di Pietro, secondo la tradizione",
+  "epoca": "Probabilmente il primo vangelo scritto, intorno al 65–70 d.C., forse a Roma",
+  "tema": "Chi è Gesù? Il Figlio di Dio che serve e dà la vita",
+  "sintesi": "È il vangelo più breve e più rapido: Gesù agisce, guarisce, scaccia i demoni, chiama i discepoli. Al centro c'è la domanda «Chi è costui?». Pietro riconosce che è il Cristo, ma deve imparare che il Messia è venuto per servire e dare la vita sulla croce. È un centurione pagano a dire, davanti alla croce, che era Figlio di Dio.",
+  "versetto": "Il Figlio dell'uomo non è venuto per farsi servire, ma per servire e dare la propria vita in riscatto per molti. (Mc 10,45)",
+  "domande": [
+    {"testo": "Con quale personaggio si apre il racconto di Marco?", "giusta": "Giovanni Battista", "sbagliate": ["Maria", "I Magi", "Abramo"], "rif": "Mc 1,4"},
+    {"testo": "Di che cosa si nutriva Giovanni Battista?", "giusta": "Locuste e miele selvatico", "sbagliate": ["Pane e pesce", "Manna", "Fichi e datteri"], "rif": "Mc 1,6"},
+    {"testo": "Come fu portato il paralitico davanti a Gesù a Cafarnao?", "giusta": "Calato dal tetto", "sbagliate": ["In barca", "Su un carro", "In braccio alla madre"], "rif": "Mc 2,4"},
+    {"testo": "Come si chiamava il cieco di Gerico guarito da Gesù?", "giusta": "Bartimeo", "sbagliate": ["Lazzaro", "Zaccheo", "Giairo"], "rif": "Mc 10,46"},
+    {"testo": "Quanti uomini sfamò Gesù con cinque pani e due pesci?", "giusta": "Cinquemila", "sbagliate": ["Quattromila", "Mille", "Dodicimila"], "rif": "Mc 6,44"},
+    {"testo": "Quale domanda attraversa il Vangelo di Marco?", "giusta": "Chi è veramente Gesù?", "sbagliate": ["Dove si trova il tempio?", "Quando finirà il mondo?", "Chi è il re di Roma?"], "rif": "Mc 4,41; 8,29"},
+    {"testo": "Perché Gesù rimprovera Pietro subito dopo la sua professione di fede?", "giusta": "Perché Pietro rifiuta l'idea di un Messia che soffre e muore", "sbagliate": ["Perché Pietro aveva mentito", "Perché Pietro voleva andarsene", "Perché Pietro non aveva risposto"], "rif": "Mc 8,31-33"},
+    {"testo": "Che cosa insegna Gesù ai discepoli che discutevano su chi fosse il più grande?", "giusta": "Chi vuole essere il primo sia il servo di tutti", "sbagliate": ["Il più grande è il più forte", "Il più grande è il più anziano", "Il più grande è chi prega di più"], "rif": "Mc 9,35"},
+    {"testo": "Chi riconosce per primo, davanti alla croce, che Gesù era Figlio di Dio?", "giusta": "Un centurione romano", "sbagliate": ["Pietro", "Il sommo sacerdote", "Pilato"], "rif": "Mc 15,39"},
+    {"testo": "Che cosa chiede Gesù a chi vuole seguirlo?", "giusta": "Di rinnegare se stesso, prendere la propria croce e seguirlo", "sbagliate": ["Di diventare ricco", "Di abbandonare ogni lavoro", "Di andare a vivere nel deserto"], "rif": "Mc 8,34"}
+  ],
+  "riflessione": {"domanda": "In Marco, i discepoli capiscono lentamente chi è Gesù, spesso sbagliando. Come risponderesti oggi alla domanda di Gesù: «Ma voi, chi dite che io sia?» E che cosa significa nella tua vita concreta?", "spunti": ["Pietro dà la risposta giusta, ma deve ancora capirla fino in fondo.", "Conoscere Gesù passa attraverso la croce e il servizio.", "Anche i discepoli più vicini hanno avuto dubbi e paure."]}
+  },
+  {
+  "id": "luca", "nome": "Luca", "sezione": "van", "capitoli": 24,
+  "autore": "Luca, medico e compagno di viaggio di Paolo",
+  "epoca": "Circa 80 d.C.; prima parte di un'opera che continua con gli Atti",
+  "tema": "La misericordia di Dio per tutti, specialmente per gli ultimi",
+  "sintesi": "Luca scrive un racconto ordinato per Teofilo. Racconta l'infanzia di Gesù con Maria, Zaccaria, Elisabetta e i pastori. Mostra Gesù vicino ai poveri, alle donne, ai peccatori e agli stranieri. Contiene parabole uniche come il buon samaritano e il figlio prodigo, e insiste sulla preghiera, sulla gioia e sullo Spirito Santo.",
+  "versetto": "Il Figlio dell'uomo è venuto a cercare e a salvare ciò che era perduto. (Lc 19,10)",
+  "domande": [
+    {"testo": "Quale angelo annunciò a Maria la nascita di Gesù?", "giusta": "Gabriele", "sbagliate": ["Michele", "Raffaele", "Uriele"], "rif": "Lc 1,26"},
+    {"testo": "Dove fu deposto Gesù appena nato?", "giusta": "In una mangiatoia", "sbagliate": ["In una culla d'oro", "Nel tempio", "In una barca"], "rif": "Lc 2,7"},
+    {"testo": "Quale parabola racconta di un padre che accoglie il figlio tornato a casa?", "giusta": "Il figlio prodigo", "sbagliate": ["Il buon samaritano", "Il seminatore", "I talenti"], "rif": "Lc 15,11-32"},
+    {"testo": "Chi salì su un sicomoro per vedere Gesù?", "giusta": "Zaccheo", "sbagliate": ["Nicodemo", "Bartimeo", "Levi"], "rif": "Lc 19,4"},
+    {"testo": "In quale villaggio Gesù risorto fu riconosciuto allo spezzare del pane?", "giusta": "Emmaus", "sbagliate": ["Betania", "Cana", "Nain"], "rif": "Lc 24,13-31"},
+    {"testo": "Perché Luca scrive il suo Vangelo, secondo il prologo?", "giusta": "Per dare un resoconto ordinato, perché Teofilo conosca la solidità degli insegnamenti", "sbagliate": ["Per raccontare la sua vita", "Per scrivere una legge", "Per rispondere a Pilato"], "rif": "Lc 1,1-4"},
+    {"testo": "Che cosa annuncia Gesù nella sinagoga di Nazaret, leggendo Isaia?", "giusta": "Il lieto annuncio ai poveri, la liberazione ai prigionieri e la vista ai ciechi", "sbagliate": ["La distruzione del tempio", "La guerra contro Roma", "La fine della Legge"], "rif": "Lc 4,18-19"},
+    {"testo": "Che cosa vuole insegnare la parabola del buon samaritano?", "giusta": "Il prossimo è chiunque ha bisogno, e diventiamo prossimo avvicinandoci a lui", "sbagliate": ["Bisogna aiutare solo chi è del proprio popolo", "I sacerdoti sono sempre buoni", "Non bisogna viaggiare da soli"], "rif": "Lc 10,29-37"},
+    {"testo": "Che cosa mostra la storia di Zaccheo?", "giusta": "Che l'incontro con Gesù cambia la vita, e Gesù cerca chi è perduto", "sbagliate": ["Che i ricchi non possono salvarsi", "Che bisogna salire sugli alberi", "Che Gesù evitava i peccatori"], "rif": "Lc 19,1-10"},
+    {"testo": "Come riconoscono Gesù i due discepoli di Emmaus?", "giusta": "Allo spezzare del pane, dopo che ha spiegato loro le Scritture", "sbagliate": ["Dal suo vestito", "Dalla sua voce, subito", "Perché glielo dice un angelo"], "rif": "Lc 24,30-31"}
+  ],
+  "riflessione": {"domanda": "Nella parabola del padre misericordioso, il padre corre incontro al figlio che torna. In quale dei due figli ti riconosci di più oggi: quello che se ne va o quello che resta ma non fa festa? Che cosa ti dice il padre?", "spunti": ["Il padre aspetta e corre, prima ancora delle scuse del figlio.", "Il figlio maggiore è vicino al padre ma lontano dal suo cuore.", "La parabola resta aperta: entrerà alla festa il fratello maggiore?"]}
+  },
+  {
+  "id": "giovanni", "nome": "Giovanni", "sezione": "van", "capitoli": 21,
+  "autore": "L'apostolo Giovanni, «il discepolo che Gesù amava», secondo la tradizione",
+  "epoca": "Circa 90–100 d.C., probabilmente a Efeso",
+  "tema": "Credere in Gesù, Figlio di Dio, per avere la vita",
+  "sintesi": "Giovanni comincia con il Verbo, la Parola di Dio, che si fa carne. Racconta sette «segni», come le nozze di Cana e la risurrezione di Lazzaro, e le parole «Io sono» di Gesù. Dedica molto spazio all'ultima cena e alla preghiera di Gesù, poi alla passione e agli incontri con il Risorto.",
+  "versetto": "Dio infatti ha tanto amato il mondo da dare il Figlio unigenito. (Gv 3,16)",
+  "domande": [
+    {"testo": "Completa: «In principio era il...»", "giusta": "Verbo", "sbagliate": ["cielo", "giardino", "tempio"], "rif": "Gv 1,1"},
+    {"testo": "Qual è il primo segno di Gesù a Cana?", "giusta": "Cambia l'acqua in vino", "sbagliate": ["Guarisce un cieco", "Moltiplica i pani", "Cammina sull'acqua"], "rif": "Gv 2,1-11"},
+    {"testo": "A chi Gesù disse che bisogna nascere di nuovo?", "giusta": "Nicodemo", "sbagliate": ["Pietro", "Zaccheo", "Pilato"], "rif": "Gv 3,3"},
+    {"testo": "Chi risuscitò Gesù a Betania dopo quattro giorni?", "giusta": "Lazzaro", "sbagliate": ["La figlia di Giairo", "Il figlio della vedova", "Tabità"], "rif": "Gv 11"},
+    {"testo": "Completa: «Io sono la via, la verità e...»", "giusta": "la vita", "sbagliate": ["la luce", "la porta", "la pace"], "rif": "Gv 14,6"},
+    {"testo": "Perché Giovanni ha scritto il suo Vangelo, secondo il capitolo 20?", "giusta": "Perché crediate che Gesù è il Cristo, il Figlio di Dio, e abbiate la vita", "sbagliate": ["Per raccontare tutti i miracoli", "Per difendersi davanti ai Romani", "Per scrivere una storia di Israele"], "rif": "Gv 20,31"},
+    {"testo": "Che cosa significa «il Verbo si fece carne»?", "giusta": "Che Dio stesso, la sua Parola, è diventato uomo in Gesù", "sbagliate": ["Che Gesù era solo un profeta", "Che la Bibbia è un libro sacro", "Che Giovanni scrisse un libro"], "rif": "Gv 1,14"},
+    {"testo": "Quale gesto compie Gesù durante l'ultima cena, secondo Giovanni?", "giusta": "Lava i piedi ai discepoli", "sbagliate": ["Moltiplica i pani", "Cammina sulle acque", "Guarisce un cieco"], "rif": "Gv 13,4-15"},
+    {"testo": "Quale comandamento nuovo dà Gesù?", "giusta": "Amatevi gli uni gli altri come io ho amato voi", "sbagliate": ["Non lavorate il sabato", "Pregate tre volte al giorno", "Digiunate ogni settimana"], "rif": "Gv 13,34"},
+    {"testo": "Che cosa chiede Gesù risorto a Pietro per tre volte?", "giusta": "«Mi ami?»", "sbagliate": ["«Perché mi hai rinnegato?»", "«Dove sono gli altri?»", "«Hai pescato?»"], "rif": "Gv 21,15-17"}
+  ],
+  "riflessione": {"domanda": "Gesù chiede tre volte a Pietro, che lo aveva rinnegato: «Mi ami?». Non gli chiede di spiegare i suoi errori. Se oggi Gesù ti facesse la stessa domanda, che cosa risponderesti? E quale missione pensi che ti affiderebbe?", "spunti": ["Tre domande come i tre rinnegamenti: Gesù guarisce la ferita di Pietro.", "Dopo l'amore viene la missione: «Pasci le mie pecore».", "Gesù non chiede di essere perfetti, ma di amarlo."]}
+  },
+  {
+  "id": "atti", "nome": "Atti degli Apostoli", "sezione": "van", "capitoli": 28,
+  "autore": "Luca, autore anche del terzo Vangelo",
+  "epoca": "Racconta circa trent'anni, dall'Ascensione (circa 30 d.C.) alla prigionia di Paolo a Roma (circa 60 d.C.)",
+  "tema": "Lo Spirito Santo spinge la Chiesa fino ai confini della terra",
+  "sintesi": "Gesù sale al cielo e promette lo Spirito Santo. A Pentecoste lo Spirito scende sugli apostoli, che annunciano con coraggio Gesù risorto. La comunità cresce a Gerusalemme, poi il Vangelo arriva in Samaria e ai pagani. Saulo si converte e diventa Paolo, che viaggia per tutto il Mediterraneo fino a Roma.",
+  "versetto": "Riceverete la forza dallo Spirito Santo che scenderà su di voi, e di me sarete testimoni... fino ai confini della terra. (At 1,8)",
+  "domande": [
+    {"testo": "Che cosa avvenne nel giorno di Pentecoste?", "giusta": "La discesa dello Spirito Santo", "sbagliate": ["L'ascensione di Gesù", "La conversione di Paolo", "La distruzione del tempio"], "rif": "At 2"},
+    {"testo": "Chi fu il primo martire cristiano?", "giusta": "Stefano", "sbagliate": ["Giacomo", "Pietro", "Filippo"], "rif": "At 7"},
+    {"testo": "Dove avvenne la conversione di Saulo?", "giusta": "Sulla via di Damasco", "sbagliate": ["A Gerusalemme", "Ad Atene", "A Roma"], "rif": "At 9"},
+    {"testo": "A chi è indirizzato il libro degli Atti?", "giusta": "Teofilo", "sbagliate": ["Timoteo", "Tito", "Filemone"], "rif": "At 1,1"},
+    {"testo": "In quale città si conclude il libro, con Paolo che annuncia il Regno?", "giusta": "Roma", "sbagliate": ["Gerusalemme", "Atene", "Efeso"], "rif": "At 28"},
+    {"testo": "Quale versetto riassume il piano del libro degli Atti?", "giusta": "Sarete miei testimoni a Gerusalemme, in Giudea, in Samaria e fino ai confini della terra", "sbagliate": ["Andate e battezzate solo i Giudei", "Restate a Gerusalemme per sempre", "Costruite un nuovo tempio"], "rif": "At 1,8"},
+    {"testo": "Come viveva la prima comunità cristiana di Gerusalemme?", "giusta": "Perseverava nell'insegnamento degli apostoli, nella comunione, nello spezzare del pane e nelle preghiere", "sbagliate": ["Ognuno viveva per conto suo", "Si nascondeva nel deserto", "Combatteva contro i Romani"], "rif": "At 2,42-47"},
+    {"testo": "Che cosa capisce Pietro dopo la visione e l'incontro con Cornelio?", "giusta": "Che Dio non fa preferenze di persone e accoglie anche i pagani", "sbagliate": ["Che i pagani non possono essere salvati", "Che deve tornare a pescare", "Che la Legge va abbandonata del tutto"], "rif": "At 10,34-35"},
+    {"testo": "Che cosa decide il concilio di Gerusalemme sui pagani convertiti?", "giusta": "Che non devono essere obbligati alla circoncisione e a tutta la Legge di Mosè", "sbagliate": ["Che devono diventare prima ebrei", "Che non possono ricevere il battesimo", "Che devono vivere a Gerusalemme"], "rif": "At 15,19-20.28"},
+    {"testo": "Che cosa fanno Paolo e Sila in prigione a Filippi?", "giusta": "Pregano e cantano inni a Dio a mezzanotte", "sbagliate": ["Cercano di fuggire", "Si lamentano", "Dormono"], "rif": "At 16,25"}
+  ],
+  "riflessione": {"domanda": "Negli Atti, persone comuni, piene di Spirito Santo, cambiano il mondo con la loro testimonianza. Dove sono oggi i tuoi «confini della terra», cioè le persone e i luoghi in cui puoi testimoniare la tua fede?", "spunti": ["La testimonianza parte da vicino: «a Gerusalemme», cioè dove si vive.", "Lo Spirito dà coraggio a persone che prima avevano paura.", "La Chiesa cresce anche attraverso le difficoltà e le persecuzioni."]}
+  },
+  {
+  "id": "romani", "nome": "Romani", "sezione": "pao", "capitoli": 16,
+  "autore": "L'apostolo Paolo",
+  "epoca": "Circa 57 d.C., da Corinto, prima del suo viaggio a Roma",
+  "tema": "La giustizia di Dio e la salvezza per grazia mediante la fede",
+  "sintesi": "È la lettera più ampia di Paolo. Spiega che tutti, Giudei e pagani, hanno peccato e hanno bisogno della salvezza. Dio ci rende giusti gratuitamente per mezzo della fede in Gesù. Paolo parla della vita nuova nello Spirito, del posto di Israele nel piano di Dio e di come vivere l'amore concreto nella comunità.",
+  "versetto": "Non vi è più nessuna condanna per quelli che sono in Cristo Gesù. (Rm 8,1)",
+  "domande": [
+    {"testo": "Completa: «Tutti hanno peccato e sono privi della...»", "giusta": "gloria di Dio", "sbagliate": ["legge", "pace", "speranza"], "rif": "Rm 3,23"},
+    {"testo": "Completa: «Il salario del peccato è la morte, ma il dono di Dio è...»", "giusta": "la vita eterna", "sbagliate": ["la legge", "la ricchezza", "il perdono dei re"], "rif": "Rm 6,23"},
+    {"testo": "Completa: «Tutto concorre al bene di coloro che...»", "giusta": "amano Dio", "sbagliate": ["lavorano molto", "sono giusti", "pregano spesso"], "rif": "Rm 8,28"},
+    {"testo": "Secondo Paolo, che cosa niente potrà fare a chi è in Cristo?", "giusta": "Separarlo dall'amore di Dio", "sbagliate": ["Fargli del male", "Renderlo povero", "Farlo soffrire"], "rif": "Rm 8,38-39"},
+    {"testo": "Completa: «Lasciatevi trasformare rinnovando il vostro...»", "giusta": "modo di pensare", "sbagliate": ["nome", "vestito", "tempio"], "rif": "Rm 12,2"},
+    {"testo": "Che cosa afferma Paolo su tutti gli esseri umani nei primi capitoli?", "giusta": "Tutti hanno peccato e sono privi della gloria di Dio", "sbagliate": ["Solo i pagani hanno peccato", "Solo i Giudei hanno peccato", "Nessuno ha mai peccato"], "rif": "Rm 3,23"},
+    {"testo": "Come si diventa giusti davanti a Dio, secondo Romani?", "giusta": "Gratuitamente, per grazia, mediante la fede in Gesù", "sbagliate": ["Con le proprie opere buone", "Con la circoncisione", "Pagando il tempio"], "rif": "Rm 3,24-28"},
+    {"testo": "Che cosa dice Paolo sulla lotta interiore nel capitolo 7?", "giusta": "Non faccio il bene che voglio, ma il male che non voglio", "sbagliate": ["Il cristiano non ha mai lotte", "Il peccato non esiste", "La Legge salva da sola"], "rif": "Rm 7,19.24-25"},
+    {"testo": "Che cosa può separarci dall'amore di Dio, secondo il capitolo 8?", "giusta": "Niente: né morte, né vita, né alcuna creatura", "sbagliate": ["Il peccato grave", "La sofferenza", "La persecuzione"], "rif": "Rm 8,38-39"},
+    {"testo": "Che cosa chiede Paolo nel capitolo 12?", "giusta": "Di offrire la propria vita a Dio e di non conformarsi a questo mondo", "sbagliate": ["Di fuggire dal mondo", "Di obbedire solo all'imperatore", "Di non lavorare"], "rif": "Rm 12,1-2"}
+  ],
+  "riflessione": {"domanda": "Paolo scrive che niente può separarci dall'amore di Dio in Cristo. C'è qualcosa (un errore, una paura, una sofferenza) che a volte ti fa pensare di essere lontano da quell'amore? Che cosa cambia se credi davvero a Romani 8?", "spunti": ["Paolo elenca anche le cose più gravi, eppure nessuna basta a separarci.", "La salvezza è un dono, non una paga da meritare.", "Il dono gratuito diventa motivo per vivere in modo nuovo (Rm 12)."]}
+  },
+  {
+  "id": "1-corinzi", "nome": "1 Corinzi", "sezione": "pao", "capitoli": 16,
+  "autore": "L'apostolo Paolo",
+  "epoca": "Circa 54–55 d.C., da Efeso",
+  "tema": "L'unità della Chiesa e l'amore",
+  "sintesi": "La comunità di Corinto, fondata da Paolo, è vivace ma divisa: litigi, gruppi che si rifanno a capi diversi, problemi morali, confusione sui doni dello Spirito e sulla risurrezione. Paolo risponde riportando tutto a Cristo crocifisso, all'immagine della Chiesa come un solo corpo e all'amore, il dono più grande.",
+  "versetto": "La carità è magnanima, benevola è la carità. (1Cor 13,4)",
+  "domande": [
+    {"testo": "Quale capitolo è chiamato «inno alla carità»?", "giusta": "Il 13", "sbagliate": ["Il 1", "Il 15", "Il 3"], "rif": "1Cor 13"},
+    {"testo": "Completa: «Rimangono la fede, la speranza e la carità; ma la più grande è...»", "giusta": "la carità", "sbagliate": ["la fede", "la speranza", "la pazienza"], "rif": "1Cor 13,13"},
+    {"testo": "A che cosa paragona Paolo la Chiesa?", "giusta": "A un corpo con molte membra", "sbagliate": ["A un esercito", "A un tempio d'oro", "A una barca"], "rif": "1Cor 12,12"},
+    {"testo": "Di che cosa parla soprattutto il capitolo 15?", "giusta": "Della risurrezione", "sbagliate": ["Del matrimonio", "Della cena del Signore", "Dei doni"], "rif": "1Cor 15"},
+    {"testo": "Completa: «Il vostro corpo è tempio dello...»", "giusta": "Spirito Santo", "sbagliate": ["Signore degli eserciti", "amore", "Padre"], "rif": "1Cor 6,19"},
+    {"testo": "Quale problema affronta Paolo all'inizio della lettera?", "giusta": "Le divisioni nella comunità: «Io sono di Paolo», «io di Apollo»", "sbagliate": ["La mancanza di soldi", "La persecuzione romana", "La costruzione di una chiesa"], "rif": "1Cor 1,10-13"},
+    {"testo": "Che cosa dice Paolo sulla «sapienza della croce»?", "giusta": "Sembra stoltezza per il mondo, ma è potenza e sapienza di Dio", "sbagliate": ["È un'idea da filosofi", "Non ha valore", "È solo per i Giudei"], "rif": "1Cor 1,18.23-24"},
+    {"testo": "Che cosa insegna l'immagine della Chiesa come corpo?", "giusta": "Membra diverse, con doni diversi, sono tutte necessarie e unite", "sbagliate": ["Tutti devono avere lo stesso dono", "Alcune membra sono inutili", "La Chiesa è un edificio"], "rif": "1Cor 12,12-27"},
+    {"testo": "Secondo il capitolo 13, che cosa resta senza amore anche il dono più grande?", "giusta": "Non serve a nulla", "sbagliate": ["Resta molto utile", "Diventa più forte", "Diventa profezia"], "rif": "1Cor 13,1-3"},
+    {"testo": "Perché la risurrezione di Cristo è così importante per Paolo?", "giusta": "Se Cristo non è risorto, la nostra fede è vana", "sbagliate": ["È solo un simbolo", "Non è importante", "Riguarda solo gli apostoli"], "rif": "1Cor 15,14.17"}
+  ],
+  "riflessione": {"domanda": "Prova a rileggere 1 Corinzi 13 mettendo il tuo nome al posto della parola «carità»: «[nome] è paziente, [nome] è benevolo...». In quale frase ti riconosci, e in quale senti di dover ancora crescere?", "spunti": ["L'amore di Paolo è fatto di azioni concrete, non di emozioni.", "Non è un testo solo per i matrimoni: è stato scritto per una comunità divisa.", "L'amore è l'unica cosa che resterà per sempre."]}
+  },
+  {
+  "id": "2-corinzi", "nome": "2 Corinzi", "sezione": "pao", "capitoli": 13,
+  "autore": "L'apostolo Paolo",
+  "epoca": "Circa 55–56 d.C., dalla Macedonia",
+  "tema": "La forza di Dio nella debolezza",
+  "sintesi": "È la lettera più personale di Paolo. Dopo tensioni con i Corinzi, difende il suo ministero non vantando successi, ma le sue sofferenze e debolezze. Parla della consolazione di Dio, del ministero della riconciliazione, della generosità nella colletta per i poveri di Gerusalemme e della «spina nella carne».",
+  "versetto": "Ti basta la mia grazia; la forza infatti si manifesta pienamente nella debolezza. (2Cor 12,9)",
+  "domande": [
+    {"testo": "Completa: «Se uno è in Cristo, è una nuova...»", "giusta": "creatura", "sbagliate": ["persona", "legge", "speranza"], "rif": "2Cor 5,17"},
+    {"testo": "Completa: «Ti basta la mia grazia; la forza infatti si manifesta pienamente nella...»", "giusta": "debolezza", "sbagliate": ["preghiera", "fede", "sofferenza"], "rif": "2Cor 12,9"},
+    {"testo": "Paolo parla di una «spina nella...»", "giusta": "carne", "sbagliate": ["mano", "strada", "mente"], "rif": "2Cor 12,7"},
+    {"testo": "Completa: «Dio ama chi dona con...»", "giusta": "gioia", "sbagliate": ["abbondanza", "sacrificio", "fede"], "rif": "2Cor 9,7"},
+    {"testo": "Come fuggì Paolo da Damasco?", "giusta": "Calato in una cesta dalle mura", "sbagliate": ["Travestito da pastore", "Su una nave", "Di notte a cavallo"], "rif": "2Cor 11,33"},
+    {"testo": "Come presenta Dio Paolo all'inizio della lettera?", "giusta": "Il Padre misericordioso e il Dio di ogni consolazione", "sbagliate": ["Un giudice severo", "Un Dio lontano", "Un re guerriero"], "rif": "2Cor 1,3-4"},
+    {"testo": "Perché Dio ci consola nelle nostre tribolazioni, secondo Paolo?", "giusta": "Perché possiamo consolare a nostra volta gli altri", "sbagliate": ["Perché non soffriamo più", "Perché diventiamo forti da soli", "Perché dimentichiamo tutto"], "rif": "2Cor 1,4"},
+    {"testo": "Che cosa significa «portiamo questo tesoro in vasi di creta»?", "giusta": "La potenza viene da Dio, non dalla nostra fragilità", "sbagliate": ["Bisogna conservare l'oro in vasi", "La creta è sacra", "Gli apostoli erano vasai"], "rif": "2Cor 4,7"},
+    {"testo": "Che cosa risponde il Signore a Paolo, che chiede di liberarlo dalla «spina nella carne»?", "giusta": "«Ti basta la mia grazia»", "sbagliate": ["«Te la toglierò subito»", "«Non ti ascolto»", "«È colpa tua»"], "rif": "2Cor 12,8-9"},
+    {"testo": "Che cosa insegna Paolo sul dare per i poveri?", "giusta": "Dio ama chi dona con gioia, non per forza", "sbagliate": ["Bisogna dare solo il superfluo", "Bisogna dare per essere lodati", "Non bisogna dare nulla"], "rif": "2Cor 9,7"}
+  ],
+  "riflessione": {"domanda": "Paolo dice: «Quando sono debole, è allora che sono forte». Qual è una tua debolezza o fragilità che di solito nascondi? Come potrebbe diventare un luogo in cui la forza di Dio si manifesta?", "spunti": ["Paolo non nasconde le sue fragilità, ma le racconta.", "La grazia non toglie sempre il problema, ma dà la forza di viverlo.", "Chi è stato consolato può consolare."]}
+  },
+  {
+  "id": "galati", "nome": "Galati", "sezione": "pao", "capitoli": 6,
+  "autore": "L'apostolo Paolo",
+  "epoca": "Circa 48–55 d.C.",
+  "tema": "La libertà in Cristo",
+  "sintesi": "Alcuni predicatori dicevano ai Galati, pagani convertiti, che per essere salvi dovevano anche farsi circoncidere e osservare la Legge di Mosè. Paolo risponde con forza: siamo giustificati per la fede in Cristo, non per le opere della Legge. Cristo ci ha liberati, e la libertà si vive nell'amore, guidati dallo Spirito.",
+  "versetto": "Cristo ci ha liberati per la libertà! (Gal 5,1)",
+  "domande": [
+    {"testo": "Qual è il primo frutto dello Spirito elencato?", "giusta": "Amore", "sbagliate": ["Gioia", "Pace", "Fede"], "rif": "Gal 5,22"},
+    {"testo": "Completa: «Non sono più io che vivo, ma Cristo...»", "giusta": "vive in me", "sbagliate": ["mi guida", "mi salva", "è con me"], "rif": "Gal 2,20"},
+    {"testo": "Completa: «Tutti voi siete uno in...»", "giusta": "Cristo Gesù", "sbagliate": ["una sola chiesa", "Abramo", "un solo popolo"], "rif": "Gal 3,28"},
+    {"testo": "Qual è il tema principale della lettera?", "giusta": "La giustificazione per fede, non per le opere della legge", "sbagliate": ["Il matrimonio", "La fine del mondo", "Il tempio di Gerusalemme"], "rif": "Gal 2,16"},
+    {"testo": "Completa: «Ciascuno raccoglierà quello che avrà...»", "giusta": "seminato", "sbagliate": ["pregato", "guadagnato", "sognato"], "rif": "Gal 6,7"},
+    {"testo": "Perché Paolo è così preoccupato per i Galati?", "giusta": "Stavano accettando un vangelo diverso, che aggiungeva la Legge alla fede in Cristo", "sbagliate": ["Avevano smesso di pregare", "Erano diventati ricchi", "Erano perseguitati"], "rif": "Gal 1,6-7"},
+    {"testo": "Che cosa dice Paolo sulla nuova identità in Cristo?", "giusta": "Non c'è più Giudeo né Greco, schiavo né libero, maschio e femmina: tutti sono uno in Cristo", "sbagliate": ["Ognuno resta separato", "I Giudei sono superiori", "Gli schiavi non possono credere"], "rif": "Gal 3,28"},
+    {"testo": "Che cosa dice Paolo di vivere: «Non vivo più io...»?", "giusta": "«...ma Cristo vive in me»", "sbagliate": ["«...ma vive la Legge»", "«...ma vive Pietro»", "«...ma vive il mondo»"], "rif": "Gal 2,20"},
+    {"testo": "Come si deve usare la libertà cristiana?", "giusta": "Non come pretesto per la carne, ma per servirsi gli uni gli altri con amore", "sbagliate": ["Per fare tutto ciò che si vuole", "Per non lavorare", "Per giudicare gli altri"], "rif": "Gal 5,13"},
+    {"testo": "Quali sono alcuni frutti dello Spirito?", "giusta": "Amore, gioia, pace, pazienza, benevolenza, bontà, fedeltà, mitezza, dominio di sé", "sbagliate": ["Ricchezza, fama e potere", "Sapienza, forza e bellezza", "Riti, digiuni e sacrifici"], "rif": "Gal 5,22-23"}
+  ],
+  "riflessione": {"domanda": "Paolo elenca il «frutto dello Spirito»: amore, gioia, pace, pazienza, benevolenza, bontà, fedeltà, mitezza, dominio di sé. Quale di questi vedi crescere in te? Quale vorresti chiedere allo Spirito in questo periodo?", "spunti": ["Un frutto cresce piano e non si produce con lo sforzo soltanto.", "È un solo frutto con molti aspetti: vanno insieme.", "La libertà cristiana porta al servizio, non all'egoismo."]}
+  },
+  {
+  "id": "efesini", "nome": "Efesini", "sezione": "pao", "capitoli": 6,
+  "autore": "L'apostolo Paolo",
+  "epoca": "Circa 60–62 d.C., dalla prigionia",
+  "tema": "La Chiesa, unita in Cristo",
+  "sintesi": "La prima parte celebra il piano di Dio: in Cristo siamo stati scelti, perdonati e salvati per grazia, e Giudei e pagani sono diventati un solo popolo. La seconda parte mostra come vivere questa chiamata: nell'unità, nella verità, nel perdono, nelle relazioni familiari e con l'«armatura di Dio» nella lotta spirituale.",
+  "versetto": "Per grazia infatti siete salvati mediante la fede; e ciò non viene da voi, ma è dono di Dio. (Ef 2,8)",
+  "domande": [
+    {"testo": "Completa: «Per grazia siete salvati mediante la...»", "giusta": "fede", "sbagliate": ["legge", "preghiera", "chiesa"], "rif": "Ef 2,8"},
+    {"testo": "Che cosa descrive Paolo nel capitolo 6 con elmo, scudo e spada?", "giusta": "L'armatura di Dio", "sbagliate": ["Un soldato romano", "La battaglia di Gerico", "Il tempio"], "rif": "Ef 6,11-17"},
+    {"testo": "Che cos'è «la spada dello Spirito»?", "giusta": "La Parola di Dio", "sbagliate": ["La preghiera", "La fede", "La giustizia"], "rif": "Ef 6,17"},
+    {"testo": "Completa: «Non tramonti il sole sopra la vostra...»", "giusta": "ira", "sbagliate": ["casa", "città", "preghiera"], "rif": "Ef 4,26"},
+    {"testo": "In che condizione si trovava Paolo quando scrisse?", "giusta": "In prigione", "sbagliate": ["In viaggio per mare", "A Gerusalemme", "Nel deserto"], "rif": "Ef 3,1"},
+    {"testo": "Secondo Efesini 2, come siamo stati salvati?", "giusta": "Per grazia, mediante la fede: è dono di Dio, non viene dalle opere", "sbagliate": ["Con le nostre opere buone", "Con la nascita in una buona famiglia", "Con la conoscenza segreta"], "rif": "Ef 2,8-9"},
+    {"testo": "Che cosa ha fatto Cristo tra Giudei e pagani?", "giusta": "Ha abbattuto il muro di separazione e li ha fatti un solo popolo", "sbagliate": ["Li ha divisi per sempre", "Ha scelto solo i Giudei", "Ha scelto solo i pagani"], "rif": "Ef 2,14-16"},
+    {"testo": "Come chiede Paolo di trattare la propria rabbia?", "giusta": "«Adiratevi ma non peccate; non tramonti il sole sopra la vostra ira»", "sbagliate": ["Sfogarla sempre", "Nasconderla per anni", "Vendicarsi subito"], "rif": "Ef 4,26"},
+    {"testo": "Su quale modello Paolo chiede di perdonarsi a vicenda?", "giusta": "Come Dio ha perdonato a voi in Cristo", "sbagliate": ["Come fa il re", "Come dice la Legge romana", "Solo quando l'altro chiede scusa tre volte"], "rif": "Ef 4,32"},
+    {"testo": "Che cosa rappresenta l'«armatura di Dio»?", "giusta": "Le risorse spirituali per resistere al male: verità, giustizia, fede, Parola, preghiera", "sbagliate": ["Le armi dei soldati romani", "Un esercito cristiano", "Un'armatura per i sacerdoti"], "rif": "Ef 6,10-18"}
+  ],
+  "riflessione": {"domanda": "Paolo dice che siamo «opera sua, creati in Cristo Gesù per le opere buone che Dio ha preparato». Quali «opere buone» pensi che Dio abbia preparato per te in questo periodo della tua vita?", "spunti": ["Prima viene il dono (Ef 2,8-9), poi le opere (Ef 2,10).", "«Opera sua» indica qualcosa di prezioso, come un'opera d'arte.", "Le opere buone non si inventano: si scoprono nel cammino con Dio."]}
+  },
+  {
+  "id": "filippesi", "nome": "Filippesi", "sezione": "pao", "capitoli": 4,
+  "autore": "L'apostolo Paolo",
+  "epoca": "Circa 60–62 d.C., dalla prigione",
+  "tema": "La gioia in Cristo in ogni situazione",
+  "sintesi": "Paolo scrive dalla prigione alla comunità di Filippi, che gli è molto cara, per ringraziarla del suo aiuto. Nonostante le catene, la lettera è piena di gioia. Invita all'unità e all'umiltà sull'esempio di Cristo, che si è abbassato fino alla croce, e insegna a vivere senza ansia, affidando tutto a Dio nella preghiera.",
+  "versetto": "Siate sempre lieti nel Signore, ve lo ripeto: siate lieti. (Fil 4,4)",
+  "domande": [
+    {"testo": "Completa: «Tutto posso in colui che mi dà...»", "giusta": "la forza", "sbagliate": ["la pace", "la gioia", "la vita"], "rif": "Fil 4,13"},
+    {"testo": "Quale tema ritorna spesso nella lettera?", "giusta": "La gioia", "sbagliate": ["La legge", "La guerra", "Il digiuno"], "rif": "Fil 4,4"},
+    {"testo": "Completa: «Per me il vivere è Cristo e il morire un...»", "giusta": "guadagno", "sbagliate": ["mistero", "dolore", "passaggio"], "rif": "Fil 1,21"},
+    {"testo": "Completa: «Nel nome di Gesù ogni ginocchio si...»", "giusta": "pieghi", "sbagliate": ["alzi", "fermi", "rafforzi"], "rif": "Fil 2,10"},
+    {"testo": "Completa: «Fate presenti a Dio le vostre richieste con preghiere, suppliche e...»", "giusta": "ringraziamenti", "sbagliate": ["digiuni", "sacrifici", "canti"], "rif": "Fil 4,6"},
+    {"testo": "Che cosa ha di sorprendente la gioia di Paolo nella lettera?", "giusta": "La vive mentre è in prigione", "sbagliate": ["La vive perché è ricco", "La vive perché è libero", "La vive perché è famoso"], "rif": "Fil 1,12-18; 4,4"},
+    {"testo": "Che cosa ha fatto Cristo secondo l'inno del capitolo 2?", "giusta": "Pur essendo Dio, si è abbassato facendosi servo e obbediente fino alla croce", "sbagliate": ["Ha conquistato Roma", "Ha costruito un regno terreno", "Ha evitato ogni sofferenza"], "rif": "Fil 2,6-8"},
+    {"testo": "Che cosa chiede Paolo come atteggiamento verso gli altri?", "giusta": "Con umiltà, considerare gli altri superiori a se stessi", "sbagliate": ["Pensare prima a sé", "Competere per il primo posto", "Evitare gli altri"], "rif": "Fil 2,3-4"},
+    {"testo": "Come vincere l'ansia, secondo Filippesi 4?", "giusta": "Presentare a Dio le proprie richieste con preghiera e ringraziamento", "sbagliate": ["Non pensarci", "Lavorare di più", "Restare soli"], "rif": "Fil 4,6-7"},
+    {"testo": "Qual è il segreto della contentezza che Paolo dice di aver imparato?", "giusta": "«Tutto posso in colui che mi dà la forza»", "sbagliate": ["Avere sempre abbastanza denaro", "Evitare ogni difficoltà", "Contare solo su se stesso"], "rif": "Fil 4,11-13"}
+  ],
+  "riflessione": {"domanda": "Paolo, in prigione, scrive: «Non angustiatevi per nulla, ma in ogni circostanza fate presenti a Dio le vostre richieste, con preghiere e ringraziamenti». Qual è oggi la tua preoccupazione più grande? Prova a scrivere qui una breve preghiera che la affidi a Dio, con un ringraziamento.", "spunti": ["Paolo unisce la richiesta al ringraziamento.", "La promessa è la pace di Dio, che custodisce il cuore.", "Paolo dice di aver «imparato» la contentezza: è un cammino."]}
+  },
+  {
+  "id": "colossesi", "nome": "Colossesi", "sezione": "pao", "capitoli": 4,
+  "autore": "L'apostolo Paolo",
+  "epoca": "Circa 60–62 d.C., dalla prigionia",
+  "tema": "Cristo al di sopra di tutto",
+  "sintesi": "Alcuni insegnanti a Colosse proponevano filosofie, regole e pratiche spirituali come necessarie oltre a Cristo. Paolo risponde mostrando la grandezza di Cristo: in lui è stato creato tutto, in lui abita la pienezza di Dio, e in lui i credenti hanno tutto. Da qui nasce una vita nuova nelle relazioni di ogni giorno.",
+  "versetto": "Qualunque cosa facciate, in parole e in opere, tutto avvenga nel nome del Signore Gesù. (Col 3,17)",
+  "domande": [
+    {"testo": "Completa: «Cristo è immagine del Dio...»", "giusta": "invisibile", "sbagliate": ["vivente", "eterno", "onnipotente"], "rif": "Col 1,15"},
+    {"testo": "Completa: «Qualunque cosa facciate, fatela di cuore, come per il...»", "giusta": "Signore", "sbagliate": ["vostro padrone", "vostro prossimo", "vostro bene"], "rif": "Col 3,23"},
+    {"testo": "Completa: «Cercate le cose di...»", "giusta": "lassù", "sbagliate": ["questo mondo", "valore", "casa"], "rif": "Col 3,1"},
+    {"testo": "Completa: «Rivestitevi della carità, che è il vincolo della...»", "giusta": "perfezione", "sbagliate": ["pace", "verità", "famiglia"], "rif": "Col 3,14"},
+    {"testo": "Quale fratello, schiavo di Filemone, accompagnava la lettera?", "giusta": "Onesimo", "sbagliate": ["Tito", "Sila", "Barnaba"], "rif": "Col 4,9"},
+    {"testo": "Che cosa dice l'inno di Colossesi 1 su Cristo?", "giusta": "Tutto è stato creato per mezzo di lui e in vista di lui, ed è il capo della Chiesa", "sbagliate": ["È uno dei tanti angeli", "È solo un maestro", "È nato dopo la creazione"], "rif": "Col 1,15-18"},
+    {"testo": "Contro che cosa mette in guardia Paolo i Colossesi?", "giusta": "Le filosofie e le regole umane che vogliono aggiungere qualcosa a Cristo", "sbagliate": ["Il lavoro manuale", "La preghiera", "La lettura delle Scritture"], "rif": "Col 2,8.20-23"},
+    {"testo": "Di che cosa chiede Paolo di «rivestirsi» come persone scelte da Dio?", "giusta": "Tenerezza, bontà, umiltà, mitezza, pazienza, e soprattutto l'amore", "sbagliate": ["Vesti preziose", "Armature", "Abiti sacerdotali"], "rif": "Col 3,12-14"},
+    {"testo": "Su quale modello va vissuto il perdono, secondo Colossesi 3?", "giusta": "Come il Signore vi ha perdonato, così fate anche voi", "sbagliate": ["Solo se l'altro lo merita", "Solo una volta", "Solo in chiesa"], "rif": "Col 3,13"},
+    {"testo": "Come chiede Paolo di lavorare?", "giusta": "Di buon animo, come per il Signore e non per gli uomini", "sbagliate": ["Solo quando qualcuno guarda", "Il meno possibile", "Solo per il guadagno"], "rif": "Col 3,23"}
+  ],
+  "riflessione": {"domanda": "Paolo dice di lavorare «come per il Signore e non per gli uomini». Come cambierebbe il tuo modo di studiare o di lavorare se lo facessi davvero per Dio? Pensa a un compito concreto di questa settimana.", "spunti": ["Ogni attività quotidiana può diventare un'offerta a Dio.", "Non dipendere dal giudizio degli altri dà libertà.", "«Tutto nel nome del Signore Gesù» include le cose piccole."]}
+  },
+  {
+  "id": "1-tessalonicesi", "nome": "1 Tessalonicesi", "sezione": "pao", "capitoli": 5,
+  "autore": "L'apostolo Paolo, con Silvano e Timoteo",
+  "epoca": "Circa 50–51 d.C.; forse il più antico scritto del Nuovo Testamento",
+  "tema": "Una fede giovane che resiste e attende il ritorno del Signore",
+  "sintesi": "Paolo aveva fondato la comunità di Tessalonica ma era dovuto partire in fretta per la persecuzione. Saputo da Timoteo che i credenti restano saldi nella fede, scrive pieno di gioia. Li incoraggia a vivere in santità e amore, e li consola sui loro defunti: chi muore in Cristo risorgerà al suo ritorno.",
+  "versetto": "Siate sempre lieti, pregate ininterrottamente, in ogni cosa rendete grazie. (1Ts 5,16-18)",
+  "domande": [
+    {"testo": "Completa: «Pregate...»", "giusta": "ininterrottamente", "sbagliate": ["solo di notte", "nel tempio", "in silenzio"], "rif": "1Ts 5,17"},
+    {"testo": "Completa: «In ogni cosa rendete...»", "giusta": "grazie", "sbagliate": ["lode al re", "servizio", "onore"], "rif": "1Ts 5,18"},
+    {"testo": "Completa: «Siate sempre...»", "giusta": "lieti", "sbagliate": ["pronti", "vigilanti", "umili"], "rif": "1Ts 5,16"},
+    {"testo": "Come verrà il giorno del Signore?", "giusta": "Come un ladro di notte", "sbagliate": ["Come un tuono", "Al suono di una festa", "Come la primavera"], "rif": "1Ts 5,2"},
+    {"testo": "Di che cosa consola Paolo i Tessalonicesi nel capitolo 4?", "giusta": "Della sorte dei credenti morti, che risorgeranno", "sbagliate": ["Della perdita dei raccolti", "Della partenza di Paolo", "Della persecuzione romana"], "rif": "1Ts 4,13-16"},
+    {"testo": "Per che cosa Paolo ringrazia Dio riguardo ai Tessalonicesi?", "giusta": "Per la loro fede operosa, la carità faticosa e la speranza salda", "sbagliate": ["Per il denaro ricevuto", "Per la loro bella chiesa", "Per la loro sapienza filosofica"], "rif": "1Ts 1,3"},
+    {"testo": "Come descrive Paolo il suo modo di stare con loro?", "giusta": "Con la tenerezza di una madre e come un padre con i suoi figli", "sbagliate": ["Come un padrone severo", "Come un ospite di passaggio", "Come un giudice"], "rif": "1Ts 2,7.11"},
+    {"testo": "Che cosa preoccupava i Tessalonicesi riguardo ai loro morti?", "giusta": "Temevano che non avrebbero partecipato al ritorno del Signore", "sbagliate": ["Non sapevano dove seppellirli", "Pensavano che fossero diventati angeli", "Volevano dimenticarli"], "rif": "1Ts 4,13-17"},
+    {"testo": "Che cosa dice Paolo sul dolore per i defunti?", "giusta": "Non rattristatevi come quelli che non hanno speranza", "sbagliate": ["Non bisogna piangere mai", "Il dolore è peccato", "I morti sono perduti"], "rif": "1Ts 4,13"},
+    {"testo": "Che cosa significa «pregate ininterrottamente»?", "giusta": "Vivere tutta la giornata in relazione con Dio, con un cuore che prega e ringrazia", "sbagliate": ["Non fare altro che pregare", "Pregare solo in chiesa", "Ripetere sempre la stessa formula"], "rif": "1Ts 5,17-18"}
+  ],
+  "riflessione": {"domanda": "Paolo chiede: «In ogni cosa rendete grazie». Prova a scrivere qui tre cose, anche piccole, per cui puoi ringraziare Dio oggi, anche se la giornata non è stata facile.", "spunti": ["Ringraziare «in ogni cosa» non significa ringraziare per il male.", "La gratitudine cambia lo sguardo sulla giornata.", "La speranza cristiana illumina anche il lutto."]}
+  },
+  {
+  "id": "2-tessalonicesi", "nome": "2 Tessalonicesi", "sezione": "pao", "capitoli": 3,
+  "autore": "L'apostolo Paolo, con Silvano e Timoteo",
+  "epoca": "Poco dopo la prima lettera, circa 51–52 d.C.",
+  "tema": "Restare saldi e operosi nell'attesa",
+  "sintesi": "Alcuni a Tessalonica pensavano che il giorno del Signore fosse già arrivato, e qualcuno aveva smesso di lavorare. Paolo li incoraggia nella persecuzione, spiega che prima della fine ci saranno altri eventi e chiede a tutti di vivere un'attesa operosa, lavorando con tranquillità e senza stancarsi di fare il bene.",
+  "versetto": "Voi, fratelli, non stancatevi di fare il bene. (2Ts 3,13)",
+  "domande": [
+    {"testo": "Completa: «Chi non vuole lavorare, neppure...»", "giusta": "mangi", "sbagliate": ["parli", "preghi", "viaggi"], "rif": "2Ts 3,10"},
+    {"testo": "Completa: «Non stancatevi di fare il...»", "giusta": "bene", "sbagliate": ["vostro dovere", "digiuno", "lavoro"], "rif": "2Ts 3,13"},
+    {"testo": "Quale idea sbagliata corregge Paolo?", "giusta": "Che il giorno del Signore fosse già arrivato", "sbagliate": ["Che bisognasse circoncidersi", "Che Gesù non fosse risorto", "Che il matrimonio fosse vietato"], "rif": "2Ts 2,2"},
+    {"testo": "Completa: «Il Signore è fedele: vi confermerà e vi custodirà dal...»", "giusta": "Maligno", "sbagliate": ["dolore", "peccato", "freddo"], "rif": "2Ts 3,3"},
+    {"testo": "Insieme a chi scrive Paolo questa lettera?", "giusta": "Silvano e Timoteo", "sbagliate": ["Barnaba e Marco", "Pietro e Giovanni", "Tito e Luca"], "rif": "2Ts 1,1"},
+    {"testo": "Quale idea sbagliata circolava tra i Tessalonicesi?", "giusta": "Che il giorno del Signore fosse già arrivato", "sbagliate": ["Che Gesù non fosse risorto", "Che Paolo fosse morto", "Che bisognasse tornare alla Legge"], "rif": "2Ts 2,1-2"},
+    {"testo": "Che cosa chiede Paolo a chi aveva smesso di lavorare?", "giusta": "Di lavorare con tranquillità e mangiare il proprio pane", "sbagliate": ["Di continuare a riposare", "Di vivere degli altri", "Di diventare predicatore"], "rif": "2Ts 3,10-12"},
+    {"testo": "Quale esempio dà Paolo sul lavoro?", "giusta": "Lui stesso ha lavorato giorno e notte per non pesare su nessuno", "sbagliate": ["Lui si faceva mantenere", "Lui non lavorava mai", "Lui aveva molti servi"], "rif": "2Ts 3,7-9"},
+    {"testo": "Che cosa insegna la lettera sull'attesa del ritorno di Cristo?", "giusta": "Va vissuta con fedeltà e impegno quotidiano, non con agitazione", "sbagliate": ["Bisogna fermare ogni attività", "Bisogna calcolarne la data", "Non bisogna pensarci"], "rif": "2Ts 2,2; 3,13"},
+    {"testo": "Come conclude Paolo la lettera?", "giusta": "Augurando la pace del Signore in ogni tempo e in ogni modo", "sbagliate": ["Con una maledizione", "Con un elenco di regole", "Con una data precisa"], "rif": "2Ts 3,16"}
+  ],
+  "riflessione": {"domanda": "Paolo dice: «Non stancatevi di fare il bene». C'è un bene che stai facendo (in famiglia, nello studio, nel lavoro, nel servizio) e in cui ti senti stanco? Che cosa ti aiuterebbe a perseverare?", "spunti": ["La stanchezza nel fare il bene è normale, anche Paolo la conosceva.", "La speranza nel ritorno del Signore dà senso all'impegno di ogni giorno.", "Perseverare non vuol dire fare tutto da soli."]}
+  },
+  {
+  "id": "1-timoteo", "nome": "1 Timoteo", "sezione": "pao", "capitoli": 6,
+  "autore": "L'apostolo Paolo, al suo collaboratore Timoteo",
+  "epoca": "Circa 62–64 d.C.",
+  "tema": "Guidare la comunità con fede e coscienza pura",
+  "sintesi": "Paolo ha lasciato il giovane Timoteo a Efeso per guidare la comunità. Gli dà indicazioni sulla preghiera, sulle qualità dei responsabili, sull'attenzione alle vedove e sui falsi insegnanti. Soprattutto lo incoraggia a essere un esempio per tutti, senza lasciarsi scoraggiare dalla sua giovane età.",
+  "versetto": "Nessuno disprezzi la tua giovane età, ma sii di esempio ai fedeli. (1Tm 4,12)",
+  "domande": [
+    {"testo": "Completa: «Nessuno disprezzi la tua...»", "giusta": "giovane età", "sbagliate": ["fede", "famiglia", "povertà"], "rif": "1Tm 4,12"},
+    {"testo": "Completa: «L'avidità del denaro è la radice di tutti i...»", "giusta": "mali", "sbagliate": ["peccati di Israele", "conflitti", "dolori"], "rif": "1Tm 6,10"},
+    {"testo": "Completa: «Combatti la buona battaglia della...»", "giusta": "fede", "sbagliate": ["vita", "verità", "speranza"], "rif": "1Tm 6,12"},
+    {"testo": "Come chiama Paolo Timoteo?", "giusta": "Vero figlio nella fede", "sbagliate": ["Fratello maggiore", "Maestro", "Servo inutile"], "rif": "1Tm 1,2"},
+    {"testo": "Completa: «Uno solo è il mediatore fra Dio e gli uomini...»", "giusta": "Cristo Gesù", "sbagliate": ["Mosè", "il sacerdote", "l'angelo"], "rif": "1Tm 2,5"},
+    {"testo": "Che cosa ricorda Paolo di se stesso nel capitolo 1?", "giusta": "Era stato un persecutore, ma ha ricevuto misericordia", "sbagliate": ["Era sempre stato perfetto", "Era un sacerdote del tempio", "Era nato cristiano"], "rif": "1Tm 1,13-16"},
+    {"testo": "Per chi chiede Paolo di pregare?", "giusta": "Per tutti gli uomini, compresi i re e chi ha autorità", "sbagliate": ["Solo per i cristiani", "Solo per gli amici", "Solo per i sacerdoti"], "rif": "1Tm 2,1-2"},
+    {"testo": "Che cosa dice Paolo sulla volontà di Dio nel capitolo 2?", "giusta": "Dio vuole che tutti gli uomini siano salvati e giungano alla conoscenza della verità", "sbagliate": ["Dio vuole salvare solo alcuni", "Dio non si interessa degli uomini", "Dio vuole solo i Giudei"], "rif": "1Tm 2,4"},
+    {"testo": "Come deve comportarsi il giovane Timoteo?", "giusta": "Essere di esempio nelle parole, nel comportamento, nella carità, nella fede e nella purezza", "sbagliate": ["Lasciare la guida agli anziani", "Imporsi con la forza", "Evitare di parlare"], "rif": "1Tm 4,12"},
+    {"testo": "Che cosa dice Paolo dell'amore per il denaro?", "giusta": "È la radice di tutti i mali", "sbagliate": ["È una virtù", "È necessario per la fede", "Non ha importanza"], "rif": "1Tm 6,10"}
+  ],
+  "riflessione": {"domanda": "Paolo dice a Timoteo di non lasciare che la sua giovane età lo scoraggi, e di essere un esempio. In quale ambiente (università, lavoro, amicizie) potresti essere un esempio di fede, anche senza dire molte parole?", "spunti": ["L'esempio passa prima dal comportamento che dai discorsi.", "Paolo elenca cinque ambiti: parole, condotta, amore, fede, purezza.", "L'età non è un limite per servire Dio."]}
+  },
+  {
+  "id": "2-timoteo", "nome": "2 Timoteo", "sezione": "pao", "capitoli": 4,
+  "autore": "L'apostolo Paolo",
+  "epoca": "Circa 64–67 d.C., dalla prigionia a Roma, poco prima della morte",
+  "tema": "Il testamento spirituale di Paolo: restare fedeli",
+  "sintesi": "È probabilmente l'ultima lettera di Paolo, che sa di essere vicino alla morte. Scrive con affetto a Timoteo, ricordando la fede di sua nonna e di sua madre. Lo incoraggia a non vergognarsi del Vangelo, a soffrire con coraggio, a restare fedele alla Scrittura e ad annunciare la Parola in ogni occasione.",
+  "versetto": "Ho combattuto la buona battaglia, ho terminato la corsa, ho conservato la fede. (2Tm 4,7)",
+  "domande": [
+    {"testo": "Completa: «Ho combattuto la buona battaglia, ho terminato la corsa, ho conservato la...»", "giusta": "fede", "sbagliate": ["vita", "pace", "forza"], "rif": "2Tm 4,7"},
+    {"testo": "Completa: «Tutta la Scrittura è ispirata da...»", "giusta": "Dio", "sbagliate": ["Mosè", "i profeti", "gli apostoli"], "rif": "2Tm 3,16"},
+    {"testo": "Chi trasmise la fede a Timoteo?", "giusta": "La nonna Loide e la madre Eunice", "sbagliate": ["Il padre e il nonno", "Pietro e Giovanni", "Barnaba e Sila"], "rif": "2Tm 1,5"},
+    {"testo": "Completa: «Dio non ci ha dato uno spirito di timidezza, ma di forza, di amore e di...»", "giusta": "saggezza", "sbagliate": ["ricchezza", "silenzio", "potere"], "rif": "2Tm 1,7"},
+    {"testo": "Completa: «Annuncia la Parola, insisti al momento opportuno e...»", "giusta": "non opportuno", "sbagliate": ["di notte", "nel tempio", "con prudenza"], "rif": "2Tm 4,2"},
+    {"testo": "Da chi Timoteo ha ricevuto la fede, secondo Paolo?", "giusta": "Da sua nonna Loide e da sua madre Eunice", "sbagliate": ["Da suo padre greco", "Dai sacerdoti", "Da Pietro"], "rif": "2Tm 1,5"},
+    {"testo": "Che tipo di spirito ci ha dato Dio, secondo il capitolo 1?", "giusta": "Non uno spirito di timidezza, ma di forza, di carità e di prudenza", "sbagliate": ["Uno spirito di paura", "Uno spirito di orgoglio", "Uno spirito di tristezza"], "rif": "2Tm 1,7"},
+    {"testo": "Che cosa dice Paolo della Scrittura?", "giusta": "È ispirata da Dio e utile per insegnare, correggere ed educare", "sbagliate": ["È solo un libro antico", "È utile solo ai sacerdoti", "Va letta solo il sabato"], "rif": "2Tm 3,16-17"},
+    {"testo": "Quando chiede Paolo di annunciare la Parola?", "giusta": "In ogni occasione, opportuna e non opportuna", "sbagliate": ["Solo quando tutti ascoltano", "Solo in chiesa", "Mai in pubblico"], "rif": "2Tm 4,2"},
+    {"testo": "Come guarda Paolo alla propria morte vicina?", "giusta": "Con serenità: ha conservato la fede e attende la corona di giustizia", "sbagliate": ["Con disperazione", "Con rabbia verso Dio", "Con indifferenza"], "rif": "2Tm 4,6-8"}
+  ],
+  "riflessione": {"domanda": "Paolo ricorda che la fede di Timoteo è passata da sua nonna e sua madre. Chi ha acceso o alimentato la fede nella tua vita? E se un giorno dovessi scrivere come Paolo «ho conservato la fede», che cosa vorresti aver vissuto?", "spunti": ["La fede si trasmette spesso attraverso la famiglia e l'esempio.", "Paolo usa immagini dello sport: la corsa e la battaglia.", "Anche chi è stato abbandonato (2Tm 4,16) non è mai solo: il Signore gli è vicino."]}
+  },
+  {
+  "id": "tito", "nome": "Tito", "sezione": "pao", "capitoli": 3,
+  "autore": "L'apostolo Paolo, al suo collaboratore Tito",
+  "epoca": "Circa 62–64 d.C.",
+  "tema": "Una fede che si vede nelle opere buone",
+  "sintesi": "Paolo ha lasciato Tito sull'isola di Creta per organizzare le comunità. Gli spiega come scegliere i responsabili e come insegnare a ogni gruppo, giovani e anziani. Ricorda che la grazia di Dio, apparsa in Gesù, ci salva e ci insegna a vivere bene, con un impegno costante nelle opere buone.",
+  "versetto": "È apparsa infatti la grazia di Dio, che porta salvezza a tutti gli uomini. (Tt 2,11)",
+  "domande": [
+    {"testo": "Su quale isola Paolo aveva lasciato Tito?", "giusta": "Creta", "sbagliate": ["Cipro", "Malta", "Patmos"], "rif": "Tt 1,5"},
+    {"testo": "Con quale compito?", "giusta": "Stabilire presbiteri in ogni città", "sbagliate": ["Costruire un tempio", "Raccogliere offerte", "Tradurre le Scritture"], "rif": "Tt 1,5"},
+    {"testo": "Completa: «È apparsa la grazia di Dio, che porta salvezza a tutti gli...»", "giusta": "uomini", "sbagliate": ["Ebrei", "apostoli", "angeli"], "rif": "Tt 2,11"},
+    {"testo": "Dio ci ha salvati non per le nostre opere, ma per la sua...", "giusta": "misericordia", "sbagliate": ["giustizia", "legge", "pazienza"], "rif": "Tt 3,5"},
+    {"testo": "Quanti capitoli ha la lettera a Tito?", "giusta": "Tre", "sbagliate": ["Uno", "Cinque", "Sei"], "rif": "Tt 1–3"},
+    {"testo": "Perché Paolo aveva lasciato Tito a Creta?", "giusta": "Per mettere in ordine le comunità e stabilire dei responsabili", "sbagliate": ["Per costruire un porto", "Per fuggire dalla persecuzione", "Per riposare"], "rif": "Tt 1,5"},
+    {"testo": "Che cosa ci insegna la grazia di Dio, secondo il capitolo 2?", "giusta": "A rinnegare l'empietà e a vivere con sobrietà, giustizia e pietà", "sbagliate": ["Che possiamo fare ciò che vogliamo", "Che la vita morale non conta", "A disprezzare il mondo"], "rif": "Tt 2,11-12"},
+    {"testo": "Come siamo stati salvati, secondo il capitolo 3?", "giusta": "Per la misericordia di Dio, non per opere di giustizia compiute da noi", "sbagliate": ["Per i nostri meriti", "Per la nostra intelligenza", "Per le nostre ricchezze"], "rif": "Tt 3,5"},
+    {"testo": "Quale relazione c'è tra salvezza e opere buone in Tito?", "giusta": "Salvati per grazia, siamo chiamati a impegnarci nelle opere buone", "sbagliate": ["Le opere buone comprano la salvezza", "Le opere buone non servono", "Sono la stessa cosa"], "rif": "Tt 3,5.8"},
+    {"testo": "Che cosa chiede Paolo a Tito come insegnante?", "giusta": "Di essere lui stesso un esempio di opere buone", "sbagliate": ["Di parlare senza agire", "Di fare solo discorsi lunghi", "Di evitare i giovani"], "rif": "Tt 2,7"}
+  ],
+  "riflessione": {"domanda": "La lettera a Tito dice che la grazia di Dio «ci insegna» a vivere. Che cosa ti sta insegnando la grazia di Dio in questo periodo? C'è un'abitudine che senti di dover cambiare con il suo aiuto?", "spunti": ["La grazia non è solo perdono: è anche una maestra.", "Le opere buone sono la risposta grata alla salvezza ricevuta.", "Paolo si rivolge a tutte le età: giovani, anziani, uomini e donne."]}
+  },
+  {
+  "id": "filemone", "nome": "Filemone", "sezione": "pao", "capitoli": 1,
+  "autore": "L'apostolo Paolo",
+  "epoca": "Circa 60–62 d.C., dalla prigionia",
+  "tema": "Il Vangelo che trasforma le relazioni",
+  "sintesi": "È una breve lettera personale. Onesimo, schiavo di Filemone, era fuggito e aveva incontrato Paolo in prigione, diventando cristiano. Paolo lo rimanda a Filemone chiedendogli di accoglierlo non più come schiavo, ma come fratello amato, e si offre di pagare qualsiasi debito.",
+  "versetto": "Non più come schiavo, ma molto più che schiavo, come fratello carissimo. (Fm 16)",
+  "domande": [
+    {"testo": "Per chi intercede Paolo in questa lettera?", "giusta": "Onesimo", "sbagliate": ["Tito", "Sila", "Marco"], "rif": "Fm 10"},
+    {"testo": "Chi era Onesimo?", "giusta": "Uno schiavo fuggito da Filemone", "sbagliate": ["Un sacerdote", "Un soldato romano", "Un fratello di Paolo"], "rif": "Fm 15-16"},
+    {"testo": "Come chiede Paolo di accogliere Onesimo?", "giusta": "Come un fratello carissimo", "sbagliate": ["Come un servo punito", "Come uno straniero", "Come un ospite di passaggio"], "rif": "Fm 16"},
+    {"testo": "Che cosa si offre di fare Paolo?", "giusta": "Pagare lui ogni debito di Onesimo", "sbagliate": ["Venire a vivere da Filemone", "Liberare Filemone", "Mandare un regalo"], "rif": "Fm 18-19"},
+    {"testo": "Quanti capitoli ha la lettera a Filemone?", "giusta": "Uno", "sbagliate": ["Due", "Tre", "Quattro"], "rif": "Fm 1-25"},
+    {"testo": "In che modo Onesimo è diventato «figlio» di Paolo?", "giusta": "Paolo lo ha generato alla fede mentre era in prigione", "sbagliate": ["Paolo lo aveva adottato legalmente", "Era suo nipote", "Era nato a Tarso"], "rif": "Fm 10"},
+    {"testo": "Perché Paolo, pur potendo comandare, preferisce chiedere?", "giusta": "Vuole che il bene di Filemone sia spontaneo e non forzato", "sbagliate": ["Non ha autorità su Filemone", "Ha paura di Filemone", "Non conosce bene Filemone"], "rif": "Fm 8-9.14"},
+    {"testo": "Che cosa chiede Paolo con «accoglilo come accoglieresti me»?", "giusta": "Di trattare Onesimo con lo stesso amore e rispetto riservato all'apostolo", "sbagliate": ["Di dargli una stanza nella casa", "Di farlo diventare vescovo", "Di mandarlo subito a Roma"], "rif": "Fm 17"},
+    {"testo": "Come legge Paolo la fuga di Onesimo alla luce della fede?", "giusta": "Forse è stato separato per poco perché Filemone lo riavesse per sempre", "sbagliate": ["Come un delitto senza perdono", "Come una cosa senza importanza", "Come un errore di Filemone"], "rif": "Fm 15"},
+    {"testo": "Che cosa insegna questa lettera sul Vangelo?", "giusta": "Che l'amore in Cristo trasforma le relazioni sociali e personali", "sbagliate": ["Che la schiavitù è giusta", "Che non bisogna occuparsi degli altri", "Che i ricchi hanno sempre ragione"], "rif": "Fm 16"}
+  ],
+  "riflessione": {"domanda": "Paolo chiede a Filemone di riaccogliere chi lo aveva offeso come un fratello. C'è una relazione rotta nella tua vita che il Vangelo potrebbe trasformare? Quale primo passo potresti fare?", "spunti": ["Paolo si mette in mezzo, come Cristo tra noi e il Padre.", "La riconciliazione è chiesta con delicatezza, non imposta.", "Il nome Onesimo significa «utile»: Paolo ci gioca (Fm 11)."]}
+  },
+  {
+  "id": "ebrei", "nome": "Ebrei", "sezione": "gen", "capitoli": 13,
+  "autore": "Anonimo; per secoli è stata attribuita a Paolo",
+  "epoca": "Probabilmente prima del 70 d.C.",
+  "tema": "Gesù, sommo sacerdote più grande, e la perseveranza nella fede",
+  "sintesi": "Scritta a cristiani tentati di scoraggiarsi e tornare indietro, la lettera mostra che Gesù è più grande degli angeli, di Mosè e dei sacerdoti antichi. Il suo sacrificio, offerto una volta per tutte, apre l'accesso a Dio. Il capitolo 11 presenta i grandi testimoni della fede, e l'autore invita a correre con perseveranza tenendo lo sguardo su Gesù.",
+  "versetto": "Corriamo con perseveranza, tenendo fisso lo sguardo su Gesù. (Eb 12,1-2)",
+  "domande": [
+    {"testo": "Completa: «La fede è fondamento di ciò che si spera e prova di ciò che non si...»", "giusta": "vede", "sbagliate": ["conosce", "ha", "comprende"], "rif": "Eb 11,1"},
+    {"testo": "Di che cosa parla il capitolo 11?", "giusta": "Degli eroi della fede dell'Antico Testamento", "sbagliate": ["Della creazione", "Delle lettere alle chiese", "Del matrimonio"], "rif": "Eb 11"},
+    {"testo": "Completa: «La parola di Dio è viva, efficace e più tagliente di ogni spada a...»", "giusta": "doppio taglio", "sbagliate": ["punta d'oro", "fuoco", "due mani"], "rif": "Eb 4,12"},
+    {"testo": "Completa: «Gesù Cristo è lo stesso ieri, oggi e...»", "giusta": "per sempre", "sbagliate": ["domani", "nel tempio", "nel cielo"], "rif": "Eb 13,8"},
+    {"testo": "Come viene presentato Gesù nella lettera?", "giusta": "Il grande sommo sacerdote", "sbagliate": ["Il nuovo Mosè guerriero", "Il re di Persia", "Un angelo"], "rif": "Eb 4,14"},
+    {"testo": "Perché fu scritta la lettera agli Ebrei?", "giusta": "Per incoraggiare credenti tentati di abbandonare la fede in Cristo", "sbagliate": ["Per raccontare la storia di Israele", "Per dare leggi sul tempio", "Per parlare di Roma"], "rif": "Eb 10,35-39"},
+    {"testo": "Perché Gesù è un sommo sacerdote che ci capisce?", "giusta": "Perché è stato provato in ogni cosa come noi, eccetto il peccato", "sbagliate": ["Perché era della tribù di Levi", "Perché viveva nel tempio", "Perché era molto anziano"], "rif": "Eb 4,15"},
+    {"testo": "Come viene definita la fede nel capitolo 11?", "giusta": "Fondamento di ciò che si spera e prova di ciò che non si vede", "sbagliate": ["Una sensazione", "Un rito", "Una conoscenza segreta"], "rif": "Eb 11,1"},
+    {"testo": "Che cosa hanno in comune i testimoni del capitolo 11, come Abramo e Mosè?", "giusta": "Hanno creduto e agito, anche senza vedere subito il compimento delle promesse", "sbagliate": ["Erano tutti re", "Non hanno mai sbagliato", "Hanno visto tutte le promesse realizzate"], "rif": "Eb 11,13.39"},
+    {"testo": "Che cosa insegna la lettera sulla correzione di Dio?", "giusta": "Dio corregge come un padre, per il nostro bene", "sbagliate": ["Dio corregge per vendetta", "Dio non corregge mai", "La correzione è un segno di abbandono"], "rif": "Eb 12,5-11"}
+  ],
+  "riflessione": {"domanda": "Ebrei 11 è una «galleria» di persone che hanno vissuto di fede senza vedere tutto compiuto. Se qualcuno scrivesse un versetto su di te («Per fede, ...»), che cosa vorresti che dicesse?", "spunti": ["I testimoni della fede hanno avuto anche dubbi e sbagli.", "La fede si vede nelle azioni: Abramo partì, Mosè scelse.", "Siamo circondati da questa «nube di testimoni» (Eb 12,1)."]}
+  },
+  {
+  "id": "giacomo", "nome": "Giacomo", "sezione": "gen", "capitoli": 5,
+  "autore": "Giacomo, «fratello del Signore» e guida della Chiesa di Gerusalemme, secondo la tradizione",
+  "epoca": "Probabilmente tra il 45 e il 62 d.C.",
+  "tema": "Una fede viva si vede nelle opere",
+  "sintesi": "È una lettera molto pratica, simile ai libri sapienziali. Parla delle prove che fanno crescere, della Parola da mettere in pratica, del rispetto per i poveri, del potere della lingua, della vera sapienza e della preghiera. Il messaggio centrale è che una fede senza opere è morta.",
+  "versetto": "Siate di quelli che mettono in pratica la Parola, e non ascoltatori soltanto. (Gc 1,22)",
+  "domande": [
+    {"testo": "Completa: «La fede senza le opere è...»", "giusta": "morta", "sbagliate": ["debole", "nascosta", "incompleta"], "rif": "Gc 2,26"},
+    {"testo": "Completa: «Pronti ad ascoltare, lenti a parlare, lenti all'...»", "giusta": "ira", "sbagliate": ["giudizio", "azione", "offerta"], "rif": "Gc 1,19"},
+    {"testo": "A che cosa paragona Giacomo la lingua?", "giusta": "A un piccolo fuoco che incendia una foresta", "sbagliate": ["A una spada", "A un fiume", "A una lampada"], "rif": "Gc 3,5-6"},
+    {"testo": "Completa: «Se qualcuno manca di sapienza, la domandi a...»", "giusta": "Dio", "sbagliate": ["un maestro", "un anziano", "un profeta"], "rif": "Gc 1,5"},
+    {"testo": "Completa: «Siate di quelli che mettono in pratica la Parola, e non ascoltatori soltanto...»", "giusta": "che si illudono", "sbagliate": ["che dormono", "che si lamentano", "che giudicano"], "rif": "Gc 1,22"},
+    {"testo": "Come chiede Giacomo di vivere le prove?", "giusta": "Con gioia, perché la prova della fede produce pazienza", "sbagliate": ["Con disperazione", "Evitandole sempre", "Dando la colpa a Dio"], "rif": "Gc 1,2-4"},
+    {"testo": "Che cosa fare se manca la sapienza, secondo Giacomo?", "giusta": "Chiederla a Dio, che dona a tutti generosamente", "sbagliate": ["Comprarla", "Studiare solo filosofia", "Rinunciare"], "rif": "Gc 1,5"},
+    {"testo": "Che cosa critica Giacomo nel capitolo 2?", "giusta": "Fare preferenze per i ricchi e disprezzare i poveri nella comunità", "sbagliate": ["Accogliere i poveri", "Pregare insieme", "Leggere le Scritture"], "rif": "Gc 2,1-4"},
+    {"testo": "Che cosa dice Giacomo della lingua?", "giusta": "È un piccolo membro, ma può fare grandi danni come un fuoco", "sbagliate": ["Non ha importanza", "È sempre buona", "Va usata il più possibile"], "rif": "Gc 3,5-6"},
+    {"testo": "Che cosa consiglia Giacomo a chi è malato?", "giusta": "Chiamare gli anziani della Chiesa perché preghino su di lui", "sbagliate": ["Nascondersi", "Non dirlo a nessuno", "Smettere di pregare"], "rif": "Gc 5,14-15"}
+  ],
+  "riflessione": {"domanda": "Giacomo dice che la fede senza le opere è morta. Pensa a una cosa che credi profondamente (per esempio che Dio ama i poveri, o che bisogna perdonare). Come si vede, concretamente, nelle tue azioni?", "spunti": ["Giacomo non contraddice Paolo: entrambi parlano di una fede viva.", "La fede autentica si vede nel modo di trattare gli altri.", "Ascoltare la Parola senza viverla è come guardarsi allo specchio e dimenticarsi (Gc 1,23-24)."]}
+  },
+  {
+  "id": "1-pietro", "nome": "1 Pietro", "sezione": "gen", "capitoli": 5,
+  "autore": "L'apostolo Pietro",
+  "epoca": "Circa 62–64 d.C., probabilmente da Roma («Babilonia»)",
+  "tema": "La speranza viva nella sofferenza",
+  "sintesi": "Pietro scrive a cristiani sparsi in Asia Minore che soffrono ostilità per la loro fede. Ricorda loro la speranza viva della risurrezione e la loro nuova identità di popolo di Dio. Li incoraggia a vivere bene in mezzo agli altri, a soffrire con pazienza seguendo l'esempio di Cristo e a gettare in Dio ogni preoccupazione.",
+  "versetto": "Gettate in lui ogni vostra preoccupazione, perché egli ha cura di voi. (1Pt 5,7)",
+  "domande": [
+    {"testo": "Completa: «Gettate su di lui ogni vostra preoccupazione, perché egli ha cura di...»", "giusta": "voi", "sbagliate": ["tutti i re", "Israele", "sé stesso"], "rif": "1Pt 5,7"},
+    {"testo": "Come si aggira il diavolo secondo Pietro?", "giusta": "Come un leone ruggente", "sbagliate": ["Come un serpente", "Come un lupo", "Come un ladro"], "rif": "1Pt 5,8"},
+    {"testo": "Completa: «Pronti a rispondere a chiunque vi domandi ragione della...»", "giusta": "speranza che è in voi", "sbagliate": ["vostra legge", "vostra ricchezza", "vostra città"], "rif": "1Pt 3,15"},
+    {"testo": "Completa: «La carità copre una moltitudine di...»", "giusta": "peccati", "sbagliate": ["debiti", "persone", "giorni"], "rif": "1Pt 4,8"},
+    {"testo": "Come vengono chiamati i credenti?", "giusta": "Pietre vive", "sbagliate": ["Stelle del cielo", "Sale della terra", "Rami secchi"], "rif": "1Pt 2,5"},
+    {"testo": "Che cosa ci ha donato Dio con la risurrezione di Gesù, secondo Pietro?", "giusta": "Una speranza viva e un'eredità che non si corrompe", "sbagliate": ["Ricchezze terrene", "Una lunga vita senza problemi", "Un regno politico"], "rif": "1Pt 1,3-4"},
+    {"testo": "Come si chiamano i cristiani nel capitolo 2?", "giusta": "Stirpe eletta, sacerdozio regale, nazione santa, popolo di Dio", "sbagliate": ["Stranieri senza patria", "Servi del tempio", "Discepoli di Mosè"], "rif": "1Pt 2,9"},
+    {"testo": "Che cosa chiede Pietro di fare se si soffre ingiustamente?", "giusta": "Seguire l'esempio di Cristo, che non rispondeva all'offesa con l'offesa", "sbagliate": ["Vendicarsi", "Abbandonare la fede", "Lamentarsi con tutti"], "rif": "1Pt 2,21-23"},
+    {"testo": "Che cosa chiede Pietro di essere pronti a fare?", "giusta": "Rendere ragione della speranza, con dolcezza e rispetto", "sbagliate": ["Litigare con chi non crede", "Nascondere la propria fede", "Imporre la fede"], "rif": "1Pt 3,15"},
+    {"testo": "Con quale immagine Pietro descrive il diavolo?", "giusta": "Un leone ruggente che cerca chi divorare", "sbagliate": ["Un serpente innocuo", "Un re buono", "Un angelo di luce"], "rif": "1Pt 5,8"}
+  ],
+  "riflessione": {"domanda": "Pietro chiede di essere «pronti a rendere ragione della speranza che è in voi». Se un amico che non crede ti chiedesse oggi «perché credi? che cosa ti dà speranza?», che cosa gli risponderesti con parole tue?", "spunti": ["Pietro chiede di rispondere «con dolcezza e rispetto».", "La speranza cristiana si fonda sulla risurrezione di Gesù.", "Una vita coerente parla più delle parole (1Pt 3,1-2)."]}
+  },
+  {
+  "id": "2-pietro", "nome": "2 Pietro", "sezione": "gen", "capitoli": 3,
+  "autore": "L'apostolo Pietro",
+  "epoca": "Verso la fine della vita di Pietro, circa 64–68 d.C.",
+  "tema": "Crescere nella conoscenza di Cristo e restare saldi",
+  "sintesi": "Pietro, sapendo di essere vicino alla morte, vuole lasciare un ricordo. Invita a crescere nelle virtù e nella conoscenza di Gesù, ricorda la Trasfigurazione di cui è stato testimone e avverte contro i falsi maestri. Spiega che il ritardo del ritorno di Cristo è la pazienza di Dio, che vuole che tutti abbiano tempo per convertirsi.",
+  "versetto": "Il Signore è magnanimo con voi, perché non vuole che alcuno vada perduto, ma che tutti abbiano modo di pentirsi. (2Pt 3,9)",
+  "domande": [
+    {"testo": "Completa: «Davanti al Signore un solo giorno è come...»", "giusta": "mille anni", "sbagliate": ["un'ora", "sette giorni", "cento anni"], "rif": "2Pt 3,8"},
+    {"testo": "Completa: «Il Signore è paziente, non volendo che alcuno...»", "giusta": "perisca", "sbagliate": ["pecchi", "resti solo", "soffra"], "rif": "2Pt 3,9"},
+    {"testo": "Di quale evento Pietro fu testimone sul «monte santo»?", "giusta": "La trasfigurazione", "sbagliate": ["La crocifissione", "L'ascensione", "Il discorso della montagna"], "rif": "2Pt 1,16-18"},
+    {"testo": "Da chi mette in guardia il capitolo 2?", "giusta": "Dai falsi maestri", "sbagliate": ["Dai Romani", "Dai pubblicani", "Dagli angeli"], "rif": "2Pt 2,1"},
+    {"testo": "Che cosa esorta a fare la lettera alla fine?", "giusta": "Crescere nella grazia e nella conoscenza del Signore", "sbagliate": ["Costruire un nuovo tempio", "Tornare a Gerusalemme", "Digiunare quaranta giorni"], "rif": "2Pt 3,18"},
+    {"testo": "Che cosa invita Pietro ad aggiungere alla fede nel capitolo 1?", "giusta": "Virtù, conoscenza, temperanza, pazienza, pietà, amore fraterno e carità", "sbagliate": ["Ricchezza e potere", "Riti e sacrifici", "Fama e successo"], "rif": "2Pt 1,5-7"},
+    {"testo": "Di quale evento Pietro ricorda di essere stato testimone?", "giusta": "La Trasfigurazione di Gesù sul monte santo", "sbagliate": ["La creazione", "L'esodo dall'Egitto", "La costruzione del tempio"], "rif": "2Pt 1,16-18"},
+    {"testo": "Contro chi mette in guardia Pietro nel capitolo 2?", "giusta": "I falsi maestri che portano dottrine sbagliate", "sbagliate": ["I poveri", "I bambini", "I Romani"], "rif": "2Pt 2,1"},
+    {"testo": "Perché, secondo Pietro, il ritorno di Cristo sembra tardare?", "giusta": "Per la pazienza di Dio, che vuole dare a tutti il tempo di convertirsi", "sbagliate": ["Perché Dio ha dimenticato", "Perché non tornerà mai", "Perché aspetta il permesso degli uomini"], "rif": "2Pt 3,9"},
+    {"testo": "Come si conclude la lettera?", "giusta": "Con l'invito a crescere nella grazia e nella conoscenza di Gesù", "sbagliate": ["Con un elenco di nomi", "Con una profezia di guerra", "Con una data"], "rif": "2Pt 3,18"}
+  ],
+  "riflessione": {"domanda": "Pietro dice che la «lentezza» di Dio è in realtà pazienza verso di noi. Ripensando alla tua vita, in quale momento hai sperimentato che Dio è stato paziente con te?", "spunti": ["La pazienza di Dio è un'occasione, non un'indifferenza.", "Crescere nella fede è un cammino graduale, passo dopo passo.", "Pietro parla da testimone diretto, non per sentito dire."]}
+  },
+  {
+  "id": "1-giovanni", "nome": "1 Giovanni", "sezione": "gen", "capitoli": 5,
+  "autore": "L'apostolo Giovanni, secondo la tradizione",
+  "epoca": "Circa 90–100 d.C.",
+  "tema": "Dio è amore: camminare nella luce e amarsi",
+  "sintesi": "Giovanni scrive a comunità ferite da divisioni e da false dottrine che negavano che Gesù fosse venuto davvero nella carne. Offre dei criteri per riconoscere la vera fede: credere in Gesù, vivere nella luce e amarsi gli uni gli altri. Il cuore della lettera è l'affermazione: Dio è amore.",
+  "versetto": "Dio è amore; chi rimane nell'amore rimane in Dio e Dio rimane in lui. (1Gv 4,16)",
+  "domande": [
+    {"testo": "Completa: «Dio è...»", "giusta": "amore", "sbagliate": ["giudice", "lontano", "silenzioso"], "rif": "1Gv 4,8"},
+    {"testo": "Completa: «Se confessiamo i nostri peccati, egli è fedele e giusto tanto da...»", "giusta": "perdonarci", "sbagliate": ["ascoltarci", "punirci", "dimenticarci"], "rif": "1Gv 1,9"},
+    {"testo": "Completa: «Nell'amore non c'è...»", "giusta": "timore", "sbagliate": ["dolore", "fine", "legge"], "rif": "1Gv 4,18"},
+    {"testo": "Completa: «Dio è luce e in lui non ci sono...»", "giusta": "tenebre", "sbagliate": ["limiti", "segreti", "parole"], "rif": "1Gv 1,5"},
+    {"testo": "Chi dice di amare Dio e odia suo fratello è...", "giusta": "un bugiardo", "sbagliate": ["un debole", "uno straniero", "un peccatore pentito"], "rif": "1Gv 4,20"},
+    {"testo": "Che cosa promette Dio a chi confessa i propri peccati?", "giusta": "È fedele e giusto e ci perdona", "sbagliate": ["Ci punisce di più", "Ci ignora", "Ci chiede un sacrificio"], "rif": "1Gv 1,9"},
+    {"testo": "Che cosa dice Giovanni di chi dice di amare Dio ma odia il fratello?", "giusta": "È un bugiardo, perché chi non ama il fratello che vede non può amare Dio che non vede", "sbagliate": ["È un buon credente", "È solo un po' debole", "Non è un problema"], "rif": "1Gv 4,20"},
+    {"testo": "Come abbiamo conosciuto l'amore, secondo il capitolo 3?", "giusta": "Gesù ha dato la vita per noi, e anche noi dobbiamo darla per i fratelli", "sbagliate": ["Leggendo libri", "Con i sentimenti", "Con la ricchezza"], "rif": "1Gv 3,16"},
+    {"testo": "Chi ha amato per primo, secondo Giovanni?", "giusta": "Dio ha amato noi per primo", "sbagliate": ["Noi abbiamo amato Dio per primi", "I profeti", "Gli angeli"], "rif": "1Gv 4,10.19"},
+    {"testo": "Che cosa scaccia il timore, secondo il capitolo 4?", "giusta": "L'amore perfetto", "sbagliate": ["La forza", "La conoscenza", "La solitudine"], "rif": "1Gv 4,18"}
+  ],
+  "riflessione": {"domanda": "Giovanni dice: «Noi amiamo perché egli ci ha amati per primo». Come ti senti amato da Dio, concretamente? E come quell'amore può diventare amore per una persona precisa che fai fatica ad amare?", "spunti": ["L'amore di Dio viene prima, e il nostro è una risposta.", "Per Giovanni l'amore si vede nei fatti e nella verità (1Gv 3,18).", "L'amore perfetto scaccia la paura: anche la paura di Dio."]}
+  },
+  {
+  "id": "2-giovanni", "nome": "2 Giovanni", "sezione": "gen", "capitoli": 1,
+  "autore": "«L'Anziano», tradizionalmente l'apostolo Giovanni",
+  "epoca": "Circa 90–100 d.C.",
+  "tema": "Camminare nella verità e nell'amore",
+  "sintesi": "È una breve lettera indirizzata alla «Signora eletta e ai suoi figli», probabilmente una comunità cristiana. L'Anziano si rallegra perché alcuni camminano nella verità, ricorda il comandamento dell'amore e mette in guardia contro chi nega che Gesù sia venuto nella carne.",
+  "versetto": "Questo è l'amore: camminare secondo i suoi comandamenti. (2Gv 6)",
+  "domande": [
+    {"testo": "A chi è indirizzata la seconda lettera di Giovanni?", "giusta": "Alla «signora eletta» e ai suoi figli", "sbagliate": ["A Gaio", "A Timoteo", "Alla chiesa di Roma"], "rif": "2Gv 1"},
+    {"testo": "Come si presenta l'autore?", "giusta": "L'Anziano", "sbagliate": ["L'apostolo delle genti", "Il discepolo amato", "Il servo di Dio"], "rif": "2Gv 1"},
+    {"testo": "Quale comandamento ricorda?", "giusta": "Che ci amiamo gli uni gli altri", "sbagliate": ["Di osservare il sabato", "Di digiunare", "Di andare a Gerusalemme"], "rif": "2Gv 5"},
+    {"testo": "Da chi mette in guardia?", "giusta": "Dagli ingannatori che negano Gesù venuto nella carne", "sbagliate": ["Dai ladri", "Dai Romani", "Dai pagani di Atene"], "rif": "2Gv 7"},
+    {"testo": "Quanti capitoli ha la lettera?", "giusta": "Uno", "sbagliate": ["Due", "Tre", "Cinque"], "rif": "2Gv 1-13"},
+    {"testo": "Quali due parole tornano più spesso in questa breve lettera?", "giusta": "Verità e amore", "sbagliate": ["Legge e tempio", "Guerra e pace", "Ricchezza e povertà"], "rif": "2Gv 1-6"},
+    {"testo": "Di che cosa si rallegra l'Anziano?", "giusta": "Di aver trovato alcuni figli che camminano nella verità", "sbagliate": ["Di aver ricevuto denaro", "Di essere uscito di prigione", "Di aver costruito una chiesa"], "rif": "2Gv 4"},
+    {"testo": "Come definisce l'Anziano l'amore?", "giusta": "Camminare secondo i comandamenti di Dio", "sbagliate": ["Un sentimento passeggero", "Fare ciò che si vuole", "Evitare gli altri"], "rif": "2Gv 6"},
+    {"testo": "Perché l'Anziano mette in guardia la comunità?", "giusta": "Perché ci sono ingannatori che non riconoscono Gesù venuto nella carne", "sbagliate": ["Perché arrivano i Romani", "Perché manca il cibo", "Perché ci sono troppi credenti"], "rif": "2Gv 7"},
+    {"testo": "Perché l'Anziano scrive poco e vuole venire di persona?", "giusta": "Desidera parlare a faccia a faccia, perché la gioia sia piena", "sbagliate": ["Non sa scrivere", "Ha finito la carta", "Non ha nulla da dire"], "rif": "2Gv 12"}
+  ],
+  "riflessione": {"domanda": "Per Giovanni, verità e amore vanno sempre insieme. Ti capita di dire la verità senza amore, o di essere gentile senza dire la verità? Come potresti unire meglio le due cose in una relazione concreta?", "spunti": ["La verità senza amore ferisce; l'amore senza verità inganna.", "Camminare indica un modo di vivere quotidiano, non un'idea.", "Le relazioni «a faccia a faccia» completano la gioia."]}
+  },
+  {
+  "id": "3-giovanni", "nome": "3 Giovanni", "sezione": "gen", "capitoli": 1,
+  "autore": "«L'Anziano», tradizionalmente l'apostolo Giovanni",
+  "epoca": "Circa 90–100 d.C.",
+  "tema": "L'ospitalità e il buon esempio",
+  "sintesi": "È la lettera più breve del Nuovo Testamento. L'Anziano loda l'amico Gaio, che accoglie con generosità i missionari di passaggio. Critica Diotrefe, che vuole essere il primo e rifiuta di accogliere i fratelli. Infine raccomanda Demetrio, di cui tutti parlano bene.",
+  "versetto": "Carissimo, non imitare il male, ma il bene. (3Gv 11)",
+  "domande": [
+    {"testo": "A chi è indirizzata la terza lettera di Giovanni?", "giusta": "Gaio", "sbagliate": ["Timoteo", "Tito", "Filemone"], "rif": "3Gv 1"},
+    {"testo": "Chi viene criticato perché ambisce al primo posto?", "giusta": "Diotrefe", "sbagliate": ["Demetrio", "Alessandro", "Imeneo"], "rif": "3Gv 9"},
+    {"testo": "Chi riceve una buona testimonianza da tutti?", "giusta": "Demetrio", "sbagliate": ["Diotrefe", "Giuda", "Dema"], "rif": "3Gv 12"},
+    {"testo": "Completa: «Non ho gioia più grande che sapere che i miei figli camminano nella...»", "giusta": "verità", "sbagliate": ["luce", "pace", "fede"], "rif": "3Gv 4"},
+    {"testo": "Completa: «Carissimo, non imitare il male, ma il...»", "giusta": "bene", "sbagliate": ["giusto", "maestro", "Signore"], "rif": "3Gv 11"},
+    {"testo": "Per che cosa viene lodato Gaio?", "giusta": "Per l'ospitalità e l'aiuto ai missionari, anche se stranieri", "sbagliate": ["Per la sua ricchezza", "Per i suoi discorsi", "Per aver costruito una chiesa"], "rif": "3Gv 5-8"},
+    {"testo": "Che cosa augura l'Anziano a Gaio all'inizio?", "giusta": "Che stia bene in salute, come sta bene la sua anima", "sbagliate": ["Di diventare ricco", "Di diventare vescovo", "Di fare un viaggio"], "rif": "3Gv 2"},
+    {"testo": "Qual è il problema di Diotrefe?", "giusta": "Ama essere il primo e non accoglie i fratelli", "sbagliate": ["È troppo generoso", "Non sa leggere", "È malato"], "rif": "3Gv 9-10"},
+    {"testo": "Che cosa significa aiutare i missionari, secondo la lettera?", "giusta": "Diventare collaboratori della verità", "sbagliate": ["Perdere tempo", "Fare un favore personale", "Ottenere un premio"], "rif": "3Gv 8"},
+    {"testo": "Quale consiglio generale dà l'Anziano a Gaio?", "giusta": "Non imitare il male, ma il bene", "sbagliate": ["Imitare Diotrefe", "Non fidarsi di nessuno", "Restare solo"], "rif": "3Gv 11"}
+  ],
+  "riflessione": {"domanda": "La lettera mette a confronto Gaio, che accoglie, e Diotrefe, che vuole essere il primo. In quali situazioni ti senti più Gaio e in quali più Diotrefe? Chi potresti «accogliere» questa settimana?", "spunti": ["L'ospitalità era fondamentale per la diffusione del Vangelo.", "Il desiderio di essere al primo posto rovina le comunità.", "Aiutare chi annuncia il Vangelo è già partecipare alla missione."]}
+  },
+  {
+  "id": "giuda", "nome": "Giuda", "sezione": "gen", "capitoli": 1,
+  "autore": "Giuda, «fratello di Giacomo», tradizionalmente parente di Gesù",
+  "epoca": "Probabilmente tra il 65 e l'80 d.C.",
+  "tema": "Combattere per la fede e restare nell'amore di Dio",
+  "sintesi": "Giuda voleva scrivere sulla salvezza comune, ma deve invece mettere in guardia contro persone infiltrate nella comunità, che usavano la grazia come pretesto per una vita immorale. Usa esempi dell'Antico Testamento per avvertire, e termina con una delle benedizioni più belle della Bibbia.",
+  "versetto": "A colui che può preservarvi da ogni caduta... gloria, maestà, forza e potenza. (Gd 24-25)",
+  "domande": [
+    {"testo": "Di chi si presenta come fratello l'autore?", "giusta": "Giacomo", "sbagliate": ["Pietro", "Giovanni", "Paolo"], "rif": "Gd 1"},
+    {"testo": "Per che cosa esorta a combattere?", "giusta": "Per la fede trasmessa una volta per sempre", "sbagliate": ["Per la libertà di Israele", "Per il tempio", "Per la propria vita"], "rif": "Gd 3"},
+    {"testo": "Quale arcangelo disputava con il diavolo per il corpo di Mosè?", "giusta": "Michele", "sbagliate": ["Gabriele", "Raffaele", "Uriele"], "rif": "Gd 9"},
+    {"testo": "Quale antico patriarca viene citato come profeta?", "giusta": "Enoc", "sbagliate": ["Noè", "Abramo", "Giobbe"], "rif": "Gd 14"},
+    {"testo": "Quanti capitoli ha la lettera di Giuda?", "giusta": "Uno", "sbagliate": ["Due", "Tre", "Quattro"], "rif": "Gd 1-25"},
+    {"testo": "Che cosa chiede Giuda ai credenti all'inizio della lettera?", "giusta": "Di combattere per la fede trasmessa una volta per sempre", "sbagliate": ["Di fuggire dalla città", "Di non parlare con nessuno", "Di aspettare in silenzio"], "rif": "Gd 3"},
+    {"testo": "Come usavano la grazia di Dio gli infiltrati?", "giusta": "Come pretesto per una vita immorale", "sbagliate": ["Per aiutare i poveri", "Per pregare di più", "Per studiare la Legge"], "rif": "Gd 4"},
+    {"testo": "Che cosa consiglia Giuda per restare saldi?", "giusta": "Edificarsi nella fede, pregare nello Spirito e conservarsi nell'amore di Dio", "sbagliate": ["Isolarsi da tutti", "Discutere con tutti", "Smettere di pregare"], "rif": "Gd 20-21"},
+    {"testo": "Come chiede Giuda di trattare chi è nel dubbio?", "giusta": "Con misericordia", "sbagliate": ["Con disprezzo", "Ignorandolo", "Cacciandolo"], "rif": "Gd 22"},
+    {"testo": "Che cosa dice la benedizione finale su Dio?", "giusta": "Può preservarci da ogni caduta e presentarci davanti alla sua gloria pieni di gioia", "sbagliate": ["Ci lascia soli nella lotta", "Ci giudica senza pietà", "Non interviene mai"], "rif": "Gd 24-25"}
+  ],
+  "riflessione": {"domanda": "Giuda chiede di avere misericordia di chi è nel dubbio. Ti è capitato di avere dubbi nella fede? Che cosa ti ha aiutato, o chi ti ha aiutato, e come potresti fare lo stesso per qualcun altro?", "spunti": ["Il dubbio non è trattato come un nemico, ma come un momento da accompagnare.", "Restare nell'amore di Dio è un impegno attivo.", "Non siamo noi a tenerci in piedi da soli: è Dio che ci preserva."]}
+  },
+  {
+  "id": "apocalisse", "nome": "Apocalisse", "sezione": "pro", "capitoli": 22,
+  "autore": "Giovanni, esiliato a Patmos",
+  "epoca": "Circa 95 d.C., durante le persecuzioni sotto l'imperatore Domiziano",
+  "tema": "La vittoria dell'Agnello e la speranza di un mondo nuovo",
+  "sintesi": "Giovanni riceve una «rivelazione» piena di simboli: lettere a sette Chiese, visioni del trono di Dio e dell'Agnello immolato, sigilli, trombe e coppe, la lotta tra il bene e il male. Il messaggio non è spaventare, ma consolare i cristiani perseguitati: Cristo ha già vinto, e Dio farà nuove tutte le cose.",
+  "versetto": "Ecco, io faccio nuove tutte le cose. (Ap 21,5)",
+  "domande": [
+    {"testo": "Chi ricevette le visioni dell'Apocalisse?", "giusta": "Giovanni", "sbagliate": ["Pietro", "Paolo", "Daniele"], "rif": "Ap 1,1"},
+    {"testo": "Su quale isola si trovava?", "giusta": "Patmos", "sbagliate": ["Creta", "Cipro", "Malta"], "rif": "Ap 1,9"},
+    {"testo": "A quante chiese sono indirizzate le lettere?", "giusta": "Sette", "sbagliate": ["Dodici", "Tre", "Dieci"], "rif": "Ap 1,11"},
+    {"testo": "Completa: «Io sono l'Alfa e l'...»", "giusta": "Omega", "sbagliate": ["inizio", "eterno", "unico"], "rif": "Ap 1,8"},
+    {"testo": "Che cosa vede Giovanni alla fine del libro?", "giusta": "Un nuovo cielo e una nuova terra", "sbagliate": ["Il diluvio", "La torre di Babele", "Il giardino dell'Eden chiuso"], "rif": "Ap 21,1"},
+    {"testo": "Che cosa significa la parola «apocalisse»?", "giusta": "Rivelazione, cioè togliere il velo", "sbagliate": ["Distruzione", "Fine del mondo", "Guerra"], "rif": "Ap 1,1"},
+    {"testo": "Perché l'Apocalisse usa tanti simboli e immagini?", "giusta": "Per parlare in un linguaggio di visioni a cristiani perseguitati e dare loro speranza", "sbagliate": ["Per confondere i lettori", "Perché Giovanni non sapeva scrivere", "Per calcolare la data della fine"], "rif": "Ap 1,1-3"},
+    {"testo": "Chi è l'«Agnello» che appare davanti al trono?", "giusta": "Gesù, morto e risorto, che ha vinto", "sbagliate": ["Un animale del tempio", "Un angelo", "Il re di Roma"], "rif": "Ap 5,6-12"},
+    {"testo": "Che cosa rimprovera Gesù alla Chiesa di Efeso?", "giusta": "Di aver abbandonato il suo primo amore", "sbagliate": ["Di non lavorare abbastanza", "Di essere troppo povera", "Di essere troppo piccola"], "rif": "Ap 2,4"},
+    {"testo": "Che cosa promette Dio nella Gerusalemme nuova?", "giusta": "Asciugherà ogni lacrima e non ci sarà più morte né lutto né dolore", "sbagliate": ["Una città d'oro solo per i ricchi", "Un nuovo tempio da costruire", "Una nuova guerra"], "rif": "Ap 21,4"}
+  ],
+  "riflessione": {"domanda": "Alla Chiesa di Efeso, piena di opere buone, Gesù dice: «Hai abbandonato il tuo primo amore». Ricordi l'inizio della tua fede o un momento in cui ti sei sentito molto vicino a Dio? Che cosa potresti fare per ritrovare quel «primo amore»?", "spunti": ["Si può essere molto attivi e aver perso il cuore della fede.", "Gesù invita a ricordare, convertirsi e tornare alle opere di prima (Ap 2,5).", "L'ultima parola della Bibbia è una promessa di vita nuova."]}
+  }
+]);
