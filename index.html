@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz biblico</title>
+<meta name="claude:search" content="Un quiz sulla Bibbia con una sezione per ognuno dei 66 libri, dall'Antico al Nuovo Testamento. Si sceglie un libro da uno scaffale illustrato e si risponde a cinque domande a scelta multipla, ognuna con il riferimento biblico. Tiene il punteggio migliore di ogni libro e offre un quiz misto. Simile a un gioco a quiz o a una libreria di studio biblico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#160c10);--ink:light-dark(#24151b,#f3e9e6);--muted:light-dark(#6e5b62,#b8a5ab);--card:light-dark(#ffffff,#22141a);--soft:light-dark(#f7eeee,#2a1a20);--line:light-dark(#eadcdc,#3d2930);--wine:#6b1834;--wine2:#4d0f24;--gold:#e9b44c;--ok:#1f8a5b;--bad:#c23b32;--wood:light-dark(#5a3424,#3b2117)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--wine);color:#fff;position:relative;overflow:hidden}
+header svg.deco{position:absolute;right:-30px;top:-20px;width:min(420px,60vw);opacity:.16;pointer-events:none}
+header h1{font-size:clamp(38px,6vw,58px)}
+header p{margin:.6em 0 0;max-width:60ch;color:#f6dfe6}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;position:relative}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stat b{display:block;font:700 clamp(30px,4vw,40px)/1 Fraunces,Georgia,serif;color:var(--gold)}
+.stat span{font-size:14px;color:#f6dfe6}
+.meter{height:10px;border-radius:6px;background:rgba(255,255,255,.18);margin-top:18px;overflow:hidden;position:relative}
+.meter i{display:block;height:100%;background:var(--gold);border-radius:6px;transition:width .4s}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;position:relative}
+.btn{min-height:46px;padding:10px 20px;border-radius:999px;border:0;font-weight:700;font-size:16px}
+.btn.gold{background:var(--gold);color:#2b1408}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.wine{background:var(--wine);color:#fff}
+input#cerca{min-height:46px;padding:10px 18px;border-radius:999px;border:0;font-size:16px;width:min(320px,100%);background:#fff;color:#24151b}
+.test{margin-bottom:clamp(28px,4vw,48px)}
+.test>h2{font-size:clamp(28px,3.6vw,40px)}
+.test>p{margin:.3em 0 1.2em;color:var(--muted)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 28px}
+.sec h3{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sec h3 small{font:600 14px "Source Sans 3",sans-serif;color:var(--muted)}
+.sec h3 .dot{width:14px;height:14px;border-radius:4px;flex:none}
+.row{display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:18px}
+.slot{display:flex;align-items:flex-end;padding:0 3px;border-bottom:12px solid var(--wood);box-shadow:0 10px 10px -8px rgba(0,0,0,.35)}
+.spine{position:relative;width:40px;border:0;border-radius:4px 4px 1px 1px;color:#fff;padding:10px 0 26px;display:flex;justify-content:center;background:var(--c);box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.18);transition:transform .15s}
+.spine::before,.spine::after{content:"";position:absolute;left:5px;right:5px;height:2px;background:rgba(255,255,255,.45)}
+.spine::before{top:6px}.spine::after{bottom:20px}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 14px/1 "Source Sans 3",sans-serif;white-space:nowrap;letter-spacing:.01em}
+.spine em{position:absolute;bottom:5px;left:0;right:0;display:flex;justify-content:center;gap:2px}
+.spine em i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.3)}
+.spine em i.on{background:var(--gold)}
+.spine:hover{transform:translateY(-6px)}
+.spine.dim{opacity:.18}
+.spine.done{box-shadow:inset -6px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.18),0 0 0 2px var(--gold)}
+.note{font-size:14px;color:var(--muted)}
+footer.band{background:var(--soft);font-size:15px;color:var(--muted)}
+/* quiz */
+#quiz[hidden],#home[hidden]{display:none}
+.qhead{background:var(--c,var(--wine));color:#fff}
+.qhead .back{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;min-height:44px;padding:8px 18px;font-weight:600}
+.qhead h1{font-size:clamp(36px,6vw,56px);margin-top:18px}
+.qhead p{margin:.4em 0 0;color:rgba(255,255,255,.85)}
+.steps{display:flex;gap:6px;margin-top:20px;max-width:520px}
+.steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.steps i.ok{background:#9be7bf}.steps i.ko{background:#ffb3ab}.steps i.cur{background:#fff}
+.card{max-width:760px;margin:0 auto}
+.qn{font-size:15px;color:var(--muted);font-weight:600}
+.qt{font:600 clamp(24px,3.4vw,32px)/1.2 Fraunces,Georgia,serif;margin:.3em 0 .9em}
+.from{display:inline-block;font-size:14px;font-weight:700;color:var(--wine);margin-bottom:6px}
+:root[data-theme=dark] .from{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .from{color:var(--gold)}}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;min-height:56px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:17px}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--wine)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.opt.wrong b{background:var(--bad);color:#fff}
+.fb{margin-top:18px;padding:14px 18px;border-radius:14px;background:var(--soft);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.fb strong{font-size:18px}
+.fb.ok strong{color:var(--ok)}.fb.ko strong{color:var(--bad)}
+.ref{font-size:15px;color:var(--muted)}
+.end{text-align:center;max-width:620px;margin:0 auto}
+.big{font:700 clamp(64px,12vw,110px)/1 Fraunces,Georgia,serif;color:var(--wine)}
+:root[data-theme=dark] .big{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:var(--gold)}}
+.end p{font-size:19px}
+.end .tools{justify-content:center}
+.review{text-align:left;margin-top:28px;display:grid;gap:10px}
+.review div{padding:10px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.review div b{color:var(--ok)}.review div.x b{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="home">
+<header class="band">
+ <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 20v160M50 70h100" stroke="#fff" stroke-width="22" stroke-linecap="round"/></svg>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Quiz biblico</h1>
+    <p>Scegli un libro dallo scaffale e rispondi a cinque domande. Ogni risposta ha il suo riferimento, così puoi andare a leggere il passo.</p>
+   </div>
+   <div class="stats">
+    <div class="stat"><b id="sLib">0</b><span>libri giocati su 66</span></div>
+    <div class="stat"><b id="sOk">0</b><span>risposte giuste (migliori)</span></div>
+   </div>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="meter" style="width:0"></i></div>
+  <div class="tools">
+   <button class="btn gold" id="misto">Quiz misto · 10 domande</button>
+   <input id="cerca" type="search" placeholder="Cerca un libro…" aria-label="Cerca un libro" autocomplete="off">
+  </div>
+ </div>
+</header>
+<main class="band"><div class="wrap" id="shelves"></div></main>
+<footer class="band"><div class="wrap">
+ <p>Comprende i 66 libri presenti in tutte le Bibbie cristiane. I riferimenti seguono la numerazione della Bibbia CEI: in altre traduzioni qualche versetto può avere un numero diverso.</p>
+ <p>I punteggi restano salvati su questo dispositivo. Il bordo dorato indica un libro con 5 risposte giuste su 5.</p>
+</div></footer>
+</div>
+
+<div id="quiz" hidden>
+ <section class="band qhead" id="qhead"><div class="wrap">
+  <button class="back" id="back">← Torna allo scaffale</button>
+  <h1 id="qTitle"></h1>
+  <p id="qSub"></p>
+  <div class="steps" id="steps"></div>
+ </div></section>
+ <main class="band"><div class="wrap" id="qBody"></div></main>
+</div>
+
+<script src="data.js"></script>
+<script>
+{
+const B = window.QB_BOOKS || [];
+const S = {
+ pen:["Pentateuco","#8c2f39","at"], sto:["Libri storici","#b0632b","at"], poe:["Libri poetici e sapienziali","#2d6f94","at"],
+ mag:["Profeti maggiori","#4c3c80","at"], min:["Profeti minori","#76659f","at"],
+ van:["Vangeli e Atti","#1d7a68","nt"], pao:["Lettere di Paolo","#b4473a","nt"], gen:["Lettere generali","#8f6a2c","nt"], pro:["Profezia","#36395c","nt"]
+};
+const T = {at:["Antico Testamento","39 libri, dalla creazione al ritorno dall'esilio."], nt:["Nuovo Testamento","27 libri, da Gesù alla Chiesa delle origini."]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L = "ABCD";
+let P = {};
+try { P = JSON.parse(localStorage.getItem("qb-progress") || "{}") || {}; } catch (e) { P = {}; }
+const save = () => { try { localStorage.setItem("qb-progress", JSON.stringify(P)); } catch (e) {} };
+const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let st = null;
+
+function stats() {
+ const ids = Object.keys(P).filter(k => B.some(b => b[0] === k));
+ $("sLib").textContent = ids.length;
+ $("sOk").textContent = ids.reduce((s, k) => s + (P[k] || 0), 0);
+ $("meter").style.width = (ids.length / B.length * 100) + "%";
+}
+
+function shelves() {
+ const q = ($("cerca").value || "").trim().toLowerCase();
+ $("shelves").innerHTML = ["at","nt"].map(t => `
+  <section class="test"><h2>${T[t][0]}</h2><p>${T[t][1]}</p><div class="shelf">
+  ${Object.keys(S).filter(k => S[k][2] === t).map(k => {
+   const bs = B.filter(b => b[2] === k);
+   return `<div class="sec"><h3><span class="dot" style="background:${S[k][1]}"></span>${S[k][0]} <small>${bs.length}</small></h3>
+   <div class="row">${bs.map(b => {
+    const best = P[b[0]], h = Math.round(118 + Math.min(Math.sqrt(b[3]) * 9, 95));
+    const dim = q && !b[1].toLowerCase().includes(q) ? " dim" : "";
+    const dots = [0,1,2,3,4].map(i => `<i class="${best != null && i < best ? "on" : ""}"></i>`).join("");
+    return `<span class="slot"><button class="spine${dim}${best === 5 ? " done" : ""}" style="--c:${S[k][1]};height:${h}px" data-id="${b[0]}" title="${esc(b[1])}" aria-label="${esc(b[1])}${best != null ? ", migliore " + best + " su 5" : ""}"><span>${esc(b[1])}</span><em>${dots}</em></button></span>`;
+   }).join("")}</div></div>`;
+  }).join("")}</div></section>`).join("");
+}
+
+function newQuiz(id) {
+ let items;
+ if (id === "misto") items = mix(B.flatMap((b, bi) => b[4].map((q, qi) => [bi, qi]))).slice(0, 10);
+ else { const bi = B.findIndex(b => b[0] === id); if (bi < 0) return null; items = mix(B[bi][4].map((q, qi) => [bi, qi])); }
+ return { id, items, opts: items.map(() => mix([0,1,2,3])), i: 0, ans: [], pick: null };
+}
+
+function route() {
+ const h = decodeURIComponent(location.hash.slice(1));
+ if (h && (h === "misto" || B.some(b => b[0] === h))) {
+  if (!st || st.id !== h) st = newQuiz(h);
+ } else st = null;
+ render();
+}
+
+function render() {
+ if (!st) { $("quiz").hidden = true; $("home").hidden = false; stats(); shelves(); hot(); return; }
+ $("home").hidden = true; $("quiz").hidden = false;
+ const mixed = st.id === "misto";
+ const b = mixed ? null : B.find(x => x[0] === st.id);
+ const col = mixed ? "var(--wine)" : S[b[2]][1];
+ $("qhead").style.setProperty("--c", col);
+ $("qTitle").textContent = mixed ? "Quiz misto" : b[1];
+ $("qSub").textContent = mixed ? "10 domande prese da tutta la Bibbia" : `${S[b[2]][0]} · ${b[3]} ${b[3] === 1 ? "capitolo" : "capitoli"}`;
+ $("steps").innerHTML = st.items.map((_, i) => `<i class="${i < st.ans.length ? (st.ans[i] ? "ok" : "ko") : i === st.i ? "cur" : ""}"></i>`).join("");
+ if (st.i >= st.items.length) return end(b);
+ const [bi, qi] = st.items[st.i], q = B[bi][4][qi], o = st.opts[st.i], done = st.pick != null;
+ $("qBody").innerHTML = `<div class="card">
+  <div class="qn">Domanda ${st.i + 1} di ${st.items.length}</div>
+  ${mixed ? `<div class="from">${esc(B[bi][1])}</div>` : ""}
+  <div class="qt">${esc(q[0])}</div>
+  <div class="opts">${o.map((k, n) => {
+   let c = "";
+   if (done) c = k === 0 ? " right" : (n === st.pick ? " wrong" : "");
+   return `<button class="opt${c}" data-n="${n}" ${done ? "disabled" : ""}><b>${L[n]}</b><span>${esc(q[1 + k])}</span></button>`;
+  }).join("")}</div>
+  ${done ? `<div class="fb ${o[st.pick] === 0 ? "ok" : "ko"}"><div><strong>${o[st.pick] === 0 ? "Giusto!" : "Non è questa"}</strong>${o[st.pick] === 0 ? "" : `<div>La risposta giusta è: ${esc(q[1])}</div>`}<div class="ref">Riferimento: ${esc(q[5])}</div></div>
+   <button class="btn wine" id="next">${st.i + 1 < st.items.length ? "Avanti →" : "Vedi il risultato"}</button></div>` : ""}
+ </div>`;
+ if (done) $("next").focus();
+ hot();
+}
+
+function end(b) {
+ const ok = st.ans.filter(Boolean).length, n = st.items.length;
+ if (b && (P[b[0]] == null || ok > P[b[0]])) { P[b[0]] = ok; save(); }
+ const r = ok / n;
+ const msg = r === 1 ? "Perfetto! Conosci questo libro alla perfezione." : r >= .6 ? "Molto bene! Rileggi i passi delle risposte sbagliate." : "Buon inizio. Leggi il libro e riprova!";
+ const bi = b ? B.indexOf(b) : -1, nx = bi >= 0 && bi + 1 < B.length ? B[bi + 1] : null;
+ $("qBody").innerHTML = `<div class="end">
+  <div class="big">${ok}/${n}</div>
+  <p>${msg}</p>
+  <div class="tools">
+   <button class="btn wine" id="again">Ripeti</button>
+   ${nx ? `<button class="btn ghost" id="nextBook" data-id="${nx[0]}">Prossimo: ${esc(nx[1])}</button>` : ""}
+   <button class="btn ghost" id="home2">Torna allo scaffale</button>
+  </div>
+  <div class="review">${st.items.map(([bi2, qi], i) => { const q = B[bi2][4][qi]; return `<div class="${st.ans[i] ? "" : "x"}"><b>${st.ans[i] ? "✓" : "✗"}</b> ${esc(q[0])} <br><span class="ref">${esc(q[1])} · ${esc(q[5])}</span></div>`; }).join("")}</div>
+ </div>`;
+ hot();
+}
+
+function answer(n) {
+ if (!st || st.pick != null || st.i >= st.items.length) return;
+ st.pick = n; st.ans.push(st.opts[st.i][n] === 0); render();
+}
+function next() { if (!st || st.pick == null) return; st.i++; st.pick = null; render(); window.scrollTo({top: 0}); }
+function go(id) { if (location.hash.slice(1) === id) { st = newQuiz(id); render(); } else location.hash = id; window.scrollTo({top: 0}); }
+
+document.addEventListener("click", e => {
+ const sp = e.target.closest(".spine"); if (sp) return go(sp.dataset.id);
+ const op = e.target.closest(".opt"); if (op) return answer(+op.dataset.n);
+ const t = e.target.closest("button"); if (!t) return;
+ if (t.id === "next") next();
+ else if (t.id === "misto") go("misto");
+ else if (t.id === "back" || t.id === "home2") { history.replaceState(null, "", location.pathname + location.search); st = null; render(); window.scrollTo({top: 0}); }
+ else if (t.id === "again") { st = newQuiz(st.id); render(); window.scrollTo({top: 0}); }
+ else if (t.id === "nextBook") go(t.dataset.id);
+});
+document.addEventListener("keydown", e => {
+ if (!st || e.target.tagName === "INPUT") return;
+ const k = e.key.toUpperCase(), n = L.indexOf(k), d = "1234".indexOf(e.key);
+ if (st.pick == null && (n >= 0 || d >= 0)) answer(n >= 0 ? n : d);
+ else if (e.key === "Enter" && st.pick != null && document.activeElement?.id !== "next") next();
+});
+$("cerca").addEventListener("input", shelves);
+addEventListener("hashchange", route);
+
+function hot() { window.claude?.hot?.snapshot?.(() => ({ st, q: $("cerca").value })); }
+function start(d) {
+ d = d || {};
+ if (d.q) $("cerca").value = d.q;
+ const h = decodeURIComponent(location.hash.slice(1));
+ if (d.st && d.st.id === h) { st = d.st; render(); } else route();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
