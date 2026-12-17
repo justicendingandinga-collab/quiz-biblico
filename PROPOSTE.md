@@ -20,7 +20,7 @@ Le idee di gioco già decise (percorso guidato, sfida a due, linea del tempo, pe
 | 7 | README per GitHub | Manutenzione | Piccolo | Chi apre il repository capisce subito il progetto |
 | 8 | Test dell'interfaccia | Qualità | Medio | Oggi i test coprono logica e dati, non i clic |
 | 9 | Uso senza internet (PWA) | Utenti | Medio | Già nel piano: utile in chiesa o in viaggio |
-| 10 | Versione in francese | Utenti | Grande | Apre il sito a una comunità più grande |
+| 10 | Schede e domande tradotte (francese, inglese, spagnolo, arabo) | Utenti | Grande | L'interfaccia è già in 5 lingue (fatto il 17/12/2026); mancano i contenuti dei libri |
 
 ---
 
@@ -43,7 +43,7 @@ Le idee di gioco già decise (percorso guidato, sfida a due, linea del tempo, pe
 - **Proposta:** un file `.github/workflows/test.yml` che, a ogni push, apre `tests/index.html` con Chrome senza finestra (già presente sui server di GitHub) e fallisce se c'è un test rotto. Su Vercel si può poi chiedere di pubblicare solo se i test passano.
 
 ### 1.4 Test dell'interfaccia — *medio*
-- **Problema:** `core.js`, `storage.js` e i dati sono coperti da 49 test, `app.js` no. Un pulsante rotto non verrebbe segnalato.
+- **Problema:** `core.js`, `storage.js`, `i18n.js`, i dati e le lingue sono coperti da 69 test, `app.js` no. Un pulsante rotto non verrebbe segnalato.
 - **Proposta, due strade:**
   - **semplice:** una pagina `tests/interfaccia.html` che carica il sito in un riquadro, simula i clic principali (nome, scheda, 10 risposte, riflessione, risultato) e controlla cosa appare;
   - **completa:** Playwright, che però richiede di installare Node.js.
@@ -112,8 +112,11 @@ Le idee di gioco già decise (percorso guidato, sfida a due, linea del tempo, pe
   - controllare il contrasto dei testi grigi sul tema scuro;
   - provare tutto il percorso solo con la tastiera.
 
-### 3.7 Versione in francese — *grande*
-- **Proposta:** spostare i testi dell'interfaccia (oggi in `MESSAGGI` e in `index.html`) in un file per lingua, poi tradurre schede e domande. È un lavoro grande, ma aprirebbe il sito alle comunità francofone.
+### 3.7 Sito in più lingue — *interfaccia fatta il 17/12/2026, contenuti grandi*
+- **Fatto:** tutti i testi dell'interfaccia sono in `lang/*.js` (italiano, francese, inglese, spagnolo, arabo), con i nomi dei 66 libri, delle sezioni e dei traguardi. L'arabo si legge da destra a sinistra.
+- **Resta da fare:** tradurre le 66 schede, le 660 domande e le 66 riflessioni. Oggi, in un'altra lingua, una nota avvisa che quei contenuti sono ancora in italiano.
+- **Proposta:** un file per lingua e per Testamento (es. `data/fr/antico-testamento.js`) con gli stessi `id` dei libri. `i18n.js` userebbe il testo tradotto se c'è, altrimenti l'italiano. Conviene cominciare dal francese e dai libri più giocati, e far rileggere ogni traduzione a una persona madrelingua.
+- **Attenzione ai riferimenti:** ogni lingua ha le sue abbreviazioni (Gio 4,2 in italiano, Jon 4:2 in inglese) e a volte una numerazione diversa dei versetti.
 
 ---
 

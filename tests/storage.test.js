@@ -14,7 +14,7 @@
 
   test("storage: valori predefiniti con archivio vuoto", () => {
     const t = crea(archivioFinto()).caricaTutto();
-    verifica.ugualeProfondo(t, { nome: "", migliori: {}, riflessioni: {}, errori: [], versetti: [], flag: {}, traguardiVisti: null });
+    verifica.ugualeProfondo(t, { nome: "", migliori: {}, riflessioni: {}, errori: [], versetti: [], flag: {}, traguardiVisti: null, lingua: "" });
   });
 
   test("storage: salva e rilegge con le stesse chiavi di prima", () => {

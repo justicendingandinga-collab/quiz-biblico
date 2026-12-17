@@ -17,7 +17,9 @@ Nato per Jarod e Monica, pensato per aprirsi poi a tante altre persone.
 - **Struttura** (ogni file ha un solo compito):
   - `index.html` contiene solo la struttura della pagina;
   - `css/style.css` contiene tutto lo stile;
-  - `data/sezioni.js` contiene le 9 sezioni (nome, colore, testamento) e i 2 Testamenti;
+  - `data/sezioni.js` contiene le 9 sezioni (colore, testamento) e l'ordine dei 2 Testamenti; i nomi stanno nei file di lingua;
+  - `lang/it.js`, `fr.js`, `en.js`, `es.js`, `ar.js` contengono tutti i testi dell'interfaccia per ciascuna lingua: testi fissi, incoraggiamenti, traguardi, sezioni, Testamenti e nomi dei libri;
+  - `js/i18n.js` sceglie la lingua, inserisce i valori nei testi (`{nome}`, `{n}`), gestisce i plurali e scrive le date nella lingua scelta;
   - `data/antico-testamento.js` e `data/nuovo-testamento.js` contengono i libri, completi di scheda, domande e riflessione;
   - `js/core.js` contiene la logica del quiz (quiz, risposte, punteggi, traguardi, versetti): solo funzioni sui dati, senza pagina e senza salvataggio;
   - `js/storage.js` gestisce il salvataggio sul dispositivo e converte i dati delle versioni precedenti;
@@ -25,7 +27,15 @@ Nato per Jarod e Monica, pensato per aprirsi poi a tante altre persone.
   - `tests/` contiene i test (vedi la sezione 4);
   - `vercel.json` configura Vercel (sito statico senza build) e aggiunge le intestazioni di sicurezza; `.vercelignore` esclude test e documenti dal sito online.
 - **Content-Security-Policy:** sono permessi solo script del sito stesso, stili del sito e di Google Fonts, e font da fonts.gstatic.com. Se si aggiunge una risorsa esterna o uno `<script>` inline, bisogna aggiornare `vercel.json`, altrimenti online viene bloccata.
-- **Ordine di caricamento:** sezioni → libri → core → storage → app.
+- **Ordine di caricamento:** lingue → sezioni → libri → core → storage → i18n → app.
+- **Lingue:**
+  - sono 5: italiano (lingua di partenza e di riserva), francese, inglese, spagnolo e arabo;
+  - alla prima visita si usa la lingua del browser, se il sito la conosce, altrimenti l'italiano; poi si cambia dal menu nella pagina del nome o in alto nella home, e la scelta viene ricordata;
+  - l'arabo imposta `dir="rtl"`: per questo il CSS usa proprietà «logiche» (`padding-inline`, `border-inline-start`, `text-align: start`) invece di left e right;
+  - nei testi, i valori si scrivono tra graffe (`{nome}`, `{n}`); i plurali hanno una forma per ogni categoria della lingua (in arabo sono sei);
+  - **schede, domande e riflessioni dei libri restano per ora in italiano** e sono marcate `lang="it"`; nelle altre lingue una nota lo dice. Tradurle è la proposta 3.7 di `PROPOSTE.md`;
+  - le date delle riflessioni si salvano come `2026-12-17` e si mostrano nella lingua scelta; quelle salvate prima restano scritte come erano;
+  - per aggiungere un testo serve la stessa chiave in tutti i file di `lang/`, altrimenti i test falliscono.
 - **Formato di un libro:**
   - `id`, `nome`, `sezione`, `capitoli`;
   - `autore`, `epoca`, `tema`, `sintesi`, `versetto`; il versetto finisce con il riferimento tra parentesi, es. `(Gio 4,2)`;
@@ -40,7 +50,8 @@ Nato per Jarod e Monica, pensato per aprirsi poi a tante altre persone.
   - `qb-errori`, nel formato `"libro:indice"`;
   - `qb-versetti`;
   - `qb-flag`;
-  - `qb-traguardi`.
+  - `qb-traguardi`;
+  - `qb-lingua`, con il codice della lingua scelta (`it`, `fr`, `en`, `es`, `ar`).
 - **Navigazione con #hash:** `#giona`, `#misto`, `#errori`, `#diario`.
 
 ### Contenuti
@@ -72,6 +83,7 @@ Nato per Jarod e Monica, pensato per aprirsi poi a tante altre persone.
 | 17/12/2026 | Lavoro spostato in Desktop\quiz-biblico; creati questo piano e `launch.json` |
 | 17/12/2026 | Riordino «clean code»: un solo formato per i libri (scheda e 10 domande insieme), codice diviso in `css/`, `data/` e `js/`, doppioni e vecchi file tolti, clic gestiti con `data-azione`; 49 test automatici in `tests/` (logica, salvataggio, contenuti). I test hanno trovato e fatto correggere un difetto: un traguardo di sezione risultava raggiunto se la sezione non aveva libri. Proposte di miglioramento in `PROPOSTE.md` |
 | 17/12/2026 | `vercel.json`: sito statico senza build, indirizzi puliti, intestazioni di sicurezza (CSP, nosniff, anti-iframe), provate in locale |
+| 17/12/2026 | Scelta della lingua: interfaccia in italiano, francese, inglese, spagnolo e arabo (da destra a sinistra), con i nomi dei 66 libri tradotti. Schede e domande restano in italiano, con una nota. 20 test nuovi (69 in tutto) |
 
 ---
 
@@ -110,12 +122,14 @@ Altre proposte, soprattutto tecniche, sono in `PROPOSTE.md`.
 - **Cosa controllano i test:**
   - `core.test.js` controlla la logica, con piccoli libri di prova;
   - `storage.test.js` controlla il salvataggio e la conversione dei vecchi dati, con un archivio finto;
-  - `dati.test.js` controlla i contenuti veri: 66 libri, schede complete, 10 domande ben fatte, riflessioni.
+  - `dati.test.js` controlla i contenuti veri: 66 libri, schede complete, 10 domande ben fatte, riflessioni;
+  - `i18n.test.js` controlla scelta della lingua, testi, plurali (anche arabi), riserva in italiano e date;
+  - `lingue.test.js` controlla i file di `lang/`: stesse chiavi e stessi segnaposto dell'italiano, tutti i plurali necessari, i nomi dei 66 libri, l'arabo da destra a sinistra.
 - **Regole di pulizia del codice:**
   - ogni funzione nuova di `core.js` ha il suo test;
   - niente codice commentato né funzioni non usate;
   - nomi in italiano e chiari;
-  - testi per l'utente in `app.js` (tabella `MESSAGGI`), logica in `core.js`;
+  - testi per l'utente solo nei file di `lang/` (mai scritti dentro `app.js` o `index.html`), logica in `core.js`;
   - ogni valore scritto dall'utente passa da `esc()` prima di finire nella pagina.
 - **Dopo ogni modifica:**
   1. eseguire i test;

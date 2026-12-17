@@ -11,7 +11,8 @@
     errori: "qb-errori",
     versetti: "qb-versetti",
     flag: "qb-flag",
-    traguardiVisti: "qb-traguardi"
+    traguardiVisti: "qb-traguardi",
+    lingua: "qb-lingua"
   });
 
   /** Le riflessioni erano salvate come {t, d}: le porta al formato {testo, data}. */
@@ -57,7 +58,8 @@
         errori: leggi(CHIAVI.errori, []),
         versetti: leggi(CHIAVI.versetti, []),
         flag: leggi(CHIAVI.flag, {}),
-        traguardiVisti: leggi(CHIAVI.traguardiVisti, null)
+        traguardiVisti: leggi(CHIAVI.traguardiVisti, null),
+        lingua: leggi(CHIAVI.lingua, "")   // "" = non ancora scelta: si usa quella del browser
       };
     }
 

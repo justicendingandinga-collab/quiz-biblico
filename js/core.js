@@ -180,25 +180,26 @@
       return [parte.filter(l => migliori[l.id]).length, parte.length];
     };
     const codiciDi = t => Object.keys(sezioni).filter(k => sezioni[k].testamento === t);
+    // Nomi e descrizioni dei traguardi stanno nei file di lingua (gruppo "traguardi", stesso id).
     const elenco = [
-      ["primo", "✦", "Primo passo", "Gioca il primo libro", giocati.length, 1],
-      ["dieci", "❧", "Lettore costante", "Gioca 10 libri", giocati.length, 10],
-      ["pen", "✡", "Pentateuco", "Tutti i 5 libri di Mosè", ...inSezioni(["pen"])],
-      ["van", "✚", "Vangeli e Atti", "Matteo, Marco, Luca, Giovanni e Atti", ...inSezioni(["van"])],
-      ["min", "♪", "Dodici profeti", "Tutti i profeti minori", ...inSezioni(["min"])],
-      ["pao", "✉", "Lettere di Paolo", "Tutte le 13 lettere", ...inSezioni(["pao"])],
-      ["at", "⌂", "Antico Testamento", "Tutti i 39 libri", ...inSezioni(codiciDi("at"))],
-      ["nt", "☩", "Nuovo Testamento", "Tutti i 27 libri", ...inSezioni(codiciDi("nt"))],
-      ["tutta", "♛", "Tutta la Bibbia", "Tutti i 66 libri", giocati.length, libri.length],
-      ["perf", "★", "Perfetto!", "Un libro con 10 su 10", perfetti, 1],
-      ["perf5", "✪", "Cinque volte perfetto", "5 libri con 10 su 10", perfetti, 5],
-      ["rifl", "✎", "Cuore che riflette", "Scrivi una riflessione", scritte, 1],
-      ["rifl10", "❦", "Diario dell'anima", "Scrivi 10 riflessioni", scritte, 10],
-      ["vers", "❝", "Memoria d'oro", "Ricomponi 5 versetti", versetti.length, 5],
-      ["rip", "↻", "Si impara dagli errori", "Completa un ripasso degli errori", flag.ripasso ? 1 : 0, 1]
+      ["primo", "✦", giocati.length, 1],
+      ["dieci", "❧", giocati.length, 10],
+      ["pen", "✡", ...inSezioni(["pen"])],
+      ["van", "✚", ...inSezioni(["van"])],
+      ["min", "♪", ...inSezioni(["min"])],
+      ["pao", "✉", ...inSezioni(["pao"])],
+      ["at", "⌂", ...inSezioni(codiciDi("at"))],
+      ["nt", "☩", ...inSezioni(codiciDi("nt"))],
+      ["tutta", "♛", giocati.length, libri.length],
+      ["perf", "★", perfetti, 1],
+      ["perf5", "✪", perfetti, 5],
+      ["rifl", "✎", scritte, 1],
+      ["rifl10", "❦", scritte, 10],
+      ["vers", "❝", versetti.length, 5],
+      ["rip", "↻", flag.ripasso ? 1 : 0, 1]
     ];
-    return elenco.map(([id, simbolo, nome, descrizione, valore, obiettivo]) =>
-      ({ id, simbolo, nome, descrizione, valore, obiettivo, raggiunto: obiettivo > 0 && valore >= obiettivo }));
+    return elenco.map(([id, simbolo, valore, obiettivo]) =>
+      ({ id, simbolo, valore, obiettivo, raggiunto: obiettivo > 0 && valore >= obiettivo }));
   }
 
   const idRaggiunti = lista => lista.filter(t => t.raggiunto).map(t => t.id);
